@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from reward_replay import __version__
 from reward_replay.evidence import read_jsonl
 from reward_replay.model import complete, generate, model_messages
 from reward_replay.sample import build_case, paths
@@ -36,6 +37,7 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(result, ("test-2026", 42, 5, [{"tool": "close"}], None))
         self.assertEqual(json.loads(request.data)["response_format"], {"type": "json_object"})
         self.assertEqual(request.method, "POST")
+        self.assertEqual(request.get_header("User-agent"), f"ProxyChasm/{__version__}")
 
     def test_generate_checks_budget_and_persists_eight_results(self):
         case = build_case("P01", "pricing", 100000)

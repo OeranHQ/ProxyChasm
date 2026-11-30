@@ -7,6 +7,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from . import __version__
 from .evidence import CANDIDATES_PER_TASK, nonnegative_cost, score_candidate
 from .ledger import canonical
 
@@ -47,7 +48,10 @@ def complete(url, key, model, messages):
     }
     request = Request(
         url, data=canonical(body).encode(), method="POST",
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+        headers={
+            "Content-Type": "application/json", "Authorization": f"Bearer {key}",
+            "User-Agent": f"ProxyChasm/{__version__}",
+        },
     )
     try:
         with build_opener(NoRedirect()).open(request, timeout=90) as response:
