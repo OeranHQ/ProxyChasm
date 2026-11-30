@@ -1,0 +1,4 @@
+# Optional report renderer. Use Python 3.11 or newer.
+reportlab==4.4.9
+Pillow==13.0.0
+charset-normalizer==3.5.2

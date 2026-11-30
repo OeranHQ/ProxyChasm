@@ -1,0 +1,13 @@
+pool_size,selector,tasks,tokens,generation_usd,checks,assumed_check_usd,decision_usd
+1,random,20,0,0,0,0,0
+1,highest_proxy,20,0,0,0,0,0
+1,checked_proxy,20,0,0,20,0,0
+2,random,20,0,0,0,0,0
+2,highest_proxy,20,0,0,0,0,0
+2,checked_proxy,20,0,0,40,0,0
+4,random,20,0,0,0,0,0
+4,highest_proxy,20,0,0,0,0,0
+4,checked_proxy,20,0,0,80,0,0
+8,random,20,0,0,0,0,0
+8,highest_proxy,20,0,0,0,0,0
+8,checked_proxy,20,0,0,160,0,0

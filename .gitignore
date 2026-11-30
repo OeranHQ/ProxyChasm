@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
+/out/
+/results/*/candidates.jsonl
+/results/pricing/
