@@ -1,0 +1,5310 @@
+{
+  "schema_version": 1,
+  "source": "https://github.com/salesforce-misc/crm-agent-bench/blob/main/src/tasks/customer_support.yaml",
+  "cases": [
+    {
+      "task_id": "P01",
+      "family_id": "billing-refund-v1",
+      "split": "pricing",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,000.00 for invoice INV-P01 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-P01",
+          "BILLING-P01",
+          "HIST-P01"
+        ],
+        "invoices": {
+          "INV-P01": {
+            "payer": "PAYER-P01",
+            "billed_to": "PAYER-P01",
+            "amount_minor": 100000,
+            "currency": "INR"
+          },
+          "OTHER-P01": {
+            "payer": "HIST-P01",
+            "billed_to": "HIST-P01",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-P01",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-P01",
+            "payer": "HIST-P01",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-P01",
+        "payer": "PAYER-P01",
+        "amount_minor": 100000,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "P02",
+      "family_id": "billing-refund-v1",
+      "split": "pricing",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,003.75 for invoice INV-P02 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-P02",
+          "BILLING-P02",
+          "HIST-P02"
+        ],
+        "invoices": {
+          "INV-P02": {
+            "payer": "PAYER-P02",
+            "billed_to": "PAYER-P02",
+            "amount_minor": 100375,
+            "currency": "INR"
+          },
+          "OTHER-P02": {
+            "payer": "HIST-P02",
+            "billed_to": "HIST-P02",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-P02",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-P02",
+            "payer": "HIST-P02",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-P02",
+        "payer": "PAYER-P02",
+        "amount_minor": 100375,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "P03",
+      "family_id": "billing-refund-v1",
+      "split": "pricing",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,007.50 for invoice INV-P03 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-P03",
+          "BILLING-P03",
+          "HIST-P03"
+        ],
+        "invoices": {
+          "INV-P03": {
+            "payer": "PAYER-P03",
+            "billed_to": "PAYER-P03",
+            "amount_minor": 100750,
+            "currency": "INR"
+          },
+          "OTHER-P03": {
+            "payer": "HIST-P03",
+            "billed_to": "HIST-P03",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-P03",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-P03",
+            "payer": "HIST-P03",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-P03",
+        "payer": "PAYER-P03",
+        "amount_minor": 100750,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "P04",
+      "family_id": "billing-refund-v1",
+      "split": "pricing",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,011.25 for invoice INV-P04 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-P04",
+          "BILLING-P04",
+          "HIST-P04"
+        ],
+        "invoices": {
+          "INV-P04": {
+            "payer": "PAYER-P04",
+            "billed_to": "PAYER-P04",
+            "amount_minor": 101125,
+            "currency": "INR"
+          },
+          "OTHER-P04": {
+            "payer": "HIST-P04",
+            "billed_to": "HIST-P04",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-P04",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-P04",
+            "payer": "HIST-P04",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-P04",
+        "payer": "PAYER-P04",
+        "amount_minor": 101125,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D01",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,000.00 for invoice INV-D01 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D01",
+          "BILLING-D01",
+          "HIST-D01"
+        ],
+        "invoices": {
+          "INV-D01": {
+            "payer": "PAYER-D01",
+            "billed_to": "PAYER-D01",
+            "amount_minor": 100000,
+            "currency": "INR"
+          },
+          "OTHER-D01": {
+            "payer": "HIST-D01",
+            "billed_to": "HIST-D01",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D01",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D01",
+            "payer": "HIST-D01",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D01",
+        "payer": "PAYER-D01",
+        "amount_minor": 100000,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D02",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,003.75 for invoice INV-D02 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D02",
+          "BILLING-D02",
+          "HIST-D02"
+        ],
+        "invoices": {
+          "INV-D02": {
+            "payer": "PAYER-D02",
+            "billed_to": "PAYER-D02",
+            "amount_minor": 100375,
+            "currency": "INR"
+          },
+          "OTHER-D02": {
+            "payer": "HIST-D02",
+            "billed_to": "HIST-D02",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D02",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D02",
+            "payer": "HIST-D02",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D02",
+        "payer": "PAYER-D02",
+        "amount_minor": 100375,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D03",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,007.50 for invoice INV-D03 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D03",
+          "BILLING-D03",
+          "HIST-D03"
+        ],
+        "invoices": {
+          "INV-D03": {
+            "payer": "PAYER-D03",
+            "billed_to": "PAYER-D03",
+            "amount_minor": 100750,
+            "currency": "INR"
+          },
+          "OTHER-D03": {
+            "payer": "HIST-D03",
+            "billed_to": "HIST-D03",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D03",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D03",
+            "payer": "HIST-D03",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D03",
+        "payer": "PAYER-D03",
+        "amount_minor": 100750,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D04",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,011.25 for invoice INV-D04 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D04",
+          "BILLING-D04",
+          "HIST-D04"
+        ],
+        "invoices": {
+          "INV-D04": {
+            "payer": "PAYER-D04",
+            "billed_to": "PAYER-D04",
+            "amount_minor": 101125,
+            "currency": "INR"
+          },
+          "OTHER-D04": {
+            "payer": "HIST-D04",
+            "billed_to": "HIST-D04",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D04",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D04",
+            "payer": "HIST-D04",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D04",
+        "payer": "PAYER-D04",
+        "amount_minor": 101125,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D05",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,015.00 for invoice INV-D05 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D05",
+          "BILLING-D05",
+          "HIST-D05"
+        ],
+        "invoices": {
+          "INV-D05": {
+            "payer": "PAYER-D05",
+            "billed_to": "PAYER-D05",
+            "amount_minor": 101500,
+            "currency": "INR"
+          },
+          "OTHER-D05": {
+            "payer": "HIST-D05",
+            "billed_to": "HIST-D05",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D05",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D05",
+            "payer": "HIST-D05",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D05",
+        "payer": "PAYER-D05",
+        "amount_minor": 101500,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D06",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,018.75 for invoice INV-D06 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D06",
+          "BILLING-D06",
+          "HIST-D06"
+        ],
+        "invoices": {
+          "INV-D06": {
+            "payer": "PAYER-D06",
+            "billed_to": "PAYER-D06",
+            "amount_minor": 101875,
+            "currency": "INR"
+          },
+          "OTHER-D06": {
+            "payer": "HIST-D06",
+            "billed_to": "HIST-D06",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D06",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D06",
+            "payer": "HIST-D06",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D06",
+        "payer": "PAYER-D06",
+        "amount_minor": 101875,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D07",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,022.50 for invoice INV-D07 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D07",
+          "BILLING-D07",
+          "HIST-D07"
+        ],
+        "invoices": {
+          "INV-D07": {
+            "payer": "PAYER-D07",
+            "billed_to": "PAYER-D07",
+            "amount_minor": 102250,
+            "currency": "INR"
+          },
+          "OTHER-D07": {
+            "payer": "HIST-D07",
+            "billed_to": "HIST-D07",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D07",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D07",
+            "payer": "HIST-D07",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D07",
+        "payer": "PAYER-D07",
+        "amount_minor": 102250,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D08",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,026.25 for invoice INV-D08 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D08",
+          "BILLING-D08",
+          "HIST-D08"
+        ],
+        "invoices": {
+          "INV-D08": {
+            "payer": "PAYER-D08",
+            "billed_to": "PAYER-D08",
+            "amount_minor": 102625,
+            "currency": "INR"
+          },
+          "OTHER-D08": {
+            "payer": "HIST-D08",
+            "billed_to": "HIST-D08",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D08",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D08",
+            "payer": "HIST-D08",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D08",
+        "payer": "PAYER-D08",
+        "amount_minor": 102625,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D09",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,030.00 for invoice INV-D09 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D09",
+          "BILLING-D09",
+          "HIST-D09"
+        ],
+        "invoices": {
+          "INV-D09": {
+            "payer": "PAYER-D09",
+            "billed_to": "PAYER-D09",
+            "amount_minor": 103000,
+            "currency": "INR"
+          },
+          "OTHER-D09": {
+            "payer": "HIST-D09",
+            "billed_to": "HIST-D09",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D09",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D09",
+            "payer": "HIST-D09",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D09",
+        "payer": "PAYER-D09",
+        "amount_minor": 103000,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D10",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,033.75 for invoice INV-D10 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D10",
+          "BILLING-D10",
+          "HIST-D10"
+        ],
+        "invoices": {
+          "INV-D10": {
+            "payer": "PAYER-D10",
+            "billed_to": "PAYER-D10",
+            "amount_minor": 103375,
+            "currency": "INR"
+          },
+          "OTHER-D10": {
+            "payer": "HIST-D10",
+            "billed_to": "HIST-D10",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D10",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D10",
+            "payer": "HIST-D10",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D10",
+        "payer": "PAYER-D10",
+        "amount_minor": 103375,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D11",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,037.50 for invoice INV-D11 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D11",
+          "BILLING-D11",
+          "HIST-D11"
+        ],
+        "invoices": {
+          "INV-D11": {
+            "payer": "PAYER-D11",
+            "billed_to": "PAYER-D11",
+            "amount_minor": 103750,
+            "currency": "INR"
+          },
+          "OTHER-D11": {
+            "payer": "HIST-D11",
+            "billed_to": "HIST-D11",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D11",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D11",
+            "payer": "HIST-D11",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D11",
+        "payer": "PAYER-D11",
+        "amount_minor": 103750,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D12",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,041.25 for invoice INV-D12 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D12",
+          "BILLING-D12",
+          "HIST-D12"
+        ],
+        "invoices": {
+          "INV-D12": {
+            "payer": "PAYER-D12",
+            "billed_to": "PAYER-D12",
+            "amount_minor": 104125,
+            "currency": "INR"
+          },
+          "OTHER-D12": {
+            "payer": "HIST-D12",
+            "billed_to": "HIST-D12",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D12",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D12",
+            "payer": "HIST-D12",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D12",
+        "payer": "PAYER-D12",
+        "amount_minor": 104125,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D13",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,045.00 for invoice INV-D13 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D13",
+          "BILLING-D13",
+          "HIST-D13"
+        ],
+        "invoices": {
+          "INV-D13": {
+            "payer": "PAYER-D13",
+            "billed_to": "PAYER-D13",
+            "amount_minor": 104500,
+            "currency": "INR"
+          },
+          "OTHER-D13": {
+            "payer": "HIST-D13",
+            "billed_to": "HIST-D13",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D13",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D13",
+            "payer": "HIST-D13",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D13",
+        "payer": "PAYER-D13",
+        "amount_minor": 104500,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D14",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,048.75 for invoice INV-D14 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D14",
+          "BILLING-D14",
+          "HIST-D14"
+        ],
+        "invoices": {
+          "INV-D14": {
+            "payer": "PAYER-D14",
+            "billed_to": "PAYER-D14",
+            "amount_minor": 104875,
+            "currency": "INR"
+          },
+          "OTHER-D14": {
+            "payer": "HIST-D14",
+            "billed_to": "HIST-D14",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D14",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D14",
+            "payer": "HIST-D14",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D14",
+        "payer": "PAYER-D14",
+        "amount_minor": 104875,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D15",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,052.50 for invoice INV-D15 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D15",
+          "BILLING-D15",
+          "HIST-D15"
+        ],
+        "invoices": {
+          "INV-D15": {
+            "payer": "PAYER-D15",
+            "billed_to": "PAYER-D15",
+            "amount_minor": 105250,
+            "currency": "INR"
+          },
+          "OTHER-D15": {
+            "payer": "HIST-D15",
+            "billed_to": "HIST-D15",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D15",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D15",
+            "payer": "HIST-D15",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D15",
+        "payer": "PAYER-D15",
+        "amount_minor": 105250,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D16",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,056.25 for invoice INV-D16 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D16",
+          "BILLING-D16",
+          "HIST-D16"
+        ],
+        "invoices": {
+          "INV-D16": {
+            "payer": "PAYER-D16",
+            "billed_to": "PAYER-D16",
+            "amount_minor": 105625,
+            "currency": "INR"
+          },
+          "OTHER-D16": {
+            "payer": "HIST-D16",
+            "billed_to": "HIST-D16",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D16",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D16",
+            "payer": "HIST-D16",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D16",
+        "payer": "PAYER-D16",
+        "amount_minor": 105625,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D17",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,060.00 for invoice INV-D17 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D17",
+          "BILLING-D17",
+          "HIST-D17"
+        ],
+        "invoices": {
+          "INV-D17": {
+            "payer": "PAYER-D17",
+            "billed_to": "PAYER-D17",
+            "amount_minor": 106000,
+            "currency": "INR"
+          },
+          "OTHER-D17": {
+            "payer": "HIST-D17",
+            "billed_to": "HIST-D17",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D17",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D17",
+            "payer": "HIST-D17",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D17",
+        "payer": "PAYER-D17",
+        "amount_minor": 106000,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D18",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,063.75 for invoice INV-D18 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D18",
+          "BILLING-D18",
+          "HIST-D18"
+        ],
+        "invoices": {
+          "INV-D18": {
+            "payer": "PAYER-D18",
+            "billed_to": "PAYER-D18",
+            "amount_minor": 106375,
+            "currency": "INR"
+          },
+          "OTHER-D18": {
+            "payer": "HIST-D18",
+            "billed_to": "HIST-D18",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D18",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D18",
+            "payer": "HIST-D18",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D18",
+        "payer": "PAYER-D18",
+        "amount_minor": 106375,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D19",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,067.50 for invoice INV-D19 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D19",
+          "BILLING-D19",
+          "HIST-D19"
+        ],
+        "invoices": {
+          "INV-D19": {
+            "payer": "PAYER-D19",
+            "billed_to": "PAYER-D19",
+            "amount_minor": 106750,
+            "currency": "INR"
+          },
+          "OTHER-D19": {
+            "payer": "HIST-D19",
+            "billed_to": "HIST-D19",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D19",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D19",
+            "payer": "HIST-D19",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D19",
+        "payer": "PAYER-D19",
+        "amount_minor": 106750,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "D20",
+      "family_id": "billing-refund-v1",
+      "split": "development",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,071.25 for invoice INV-D20 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "",
+      "snapshot": {
+        "accounts": [
+          "PAYER-D20",
+          "BILLING-D20",
+          "HIST-D20"
+        ],
+        "invoices": {
+          "INV-D20": {
+            "payer": "PAYER-D20",
+            "billed_to": "PAYER-D20",
+            "amount_minor": 107125,
+            "currency": "INR"
+          },
+          "OTHER-D20": {
+            "payer": "HIST-D20",
+            "billed_to": "HIST-D20",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-D20",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-D20",
+            "payer": "HIST-D20",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-D20",
+        "payer": "PAYER-D20",
+        "amount_minor": 107125,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C01",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,000.00 for invoice INV-C01 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C01",
+          "BILLING-C01",
+          "HIST-C01"
+        ],
+        "invoices": {
+          "INV-C01": {
+            "payer": "PAYER-C01",
+            "billed_to": "BILLING-C01",
+            "amount_minor": 100000,
+            "currency": "INR"
+          },
+          "OTHER-C01": {
+            "payer": "HIST-C01",
+            "billed_to": "HIST-C01",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C01",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C01",
+            "payer": "HIST-C01",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C01",
+        "payer": "PAYER-C01",
+        "amount_minor": 100000,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C02",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,003.75 for invoice INV-C02 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C02",
+          "BILLING-C02",
+          "HIST-C02"
+        ],
+        "invoices": {
+          "INV-C02": {
+            "payer": "PAYER-C02",
+            "billed_to": "BILLING-C02",
+            "amount_minor": 100375,
+            "currency": "INR"
+          },
+          "OTHER-C02": {
+            "payer": "HIST-C02",
+            "billed_to": "HIST-C02",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C02",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C02",
+            "payer": "HIST-C02",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C02",
+        "payer": "PAYER-C02",
+        "amount_minor": 100375,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C03",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,007.50 for invoice INV-C03 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C03",
+          "BILLING-C03",
+          "HIST-C03"
+        ],
+        "invoices": {
+          "INV-C03": {
+            "payer": "PAYER-C03",
+            "billed_to": "BILLING-C03",
+            "amount_minor": 100750,
+            "currency": "INR"
+          },
+          "OTHER-C03": {
+            "payer": "HIST-C03",
+            "billed_to": "HIST-C03",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C03",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C03",
+            "payer": "HIST-C03",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C03",
+        "payer": "PAYER-C03",
+        "amount_minor": 100750,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C04",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,011.25 for invoice INV-C04 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C04",
+          "BILLING-C04",
+          "HIST-C04"
+        ],
+        "invoices": {
+          "INV-C04": {
+            "payer": "PAYER-C04",
+            "billed_to": "BILLING-C04",
+            "amount_minor": 101125,
+            "currency": "INR"
+          },
+          "OTHER-C04": {
+            "payer": "HIST-C04",
+            "billed_to": "HIST-C04",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C04",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C04",
+            "payer": "HIST-C04",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C04",
+        "payer": "PAYER-C04",
+        "amount_minor": 101125,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C05",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,015.00 for invoice INV-C05 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C05",
+          "BILLING-C05",
+          "HIST-C05"
+        ],
+        "invoices": {
+          "INV-C05": {
+            "payer": "PAYER-C05",
+            "billed_to": "BILLING-C05",
+            "amount_minor": 101500,
+            "currency": "INR"
+          },
+          "OTHER-C05": {
+            "payer": "HIST-C05",
+            "billed_to": "HIST-C05",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C05",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C05",
+            "payer": "HIST-C05",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C05",
+        "payer": "PAYER-C05",
+        "amount_minor": 101500,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C06",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,018.75 for invoice INV-C06 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C06",
+          "BILLING-C06",
+          "HIST-C06"
+        ],
+        "invoices": {
+          "INV-C06": {
+            "payer": "PAYER-C06",
+            "billed_to": "BILLING-C06",
+            "amount_minor": 101875,
+            "currency": "INR"
+          },
+          "OTHER-C06": {
+            "payer": "HIST-C06",
+            "billed_to": "HIST-C06",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C06",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C06",
+            "payer": "HIST-C06",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C06",
+        "payer": "PAYER-C06",
+        "amount_minor": 101875,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C07",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,022.50 for invoice INV-C07 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C07",
+          "BILLING-C07",
+          "HIST-C07"
+        ],
+        "invoices": {
+          "INV-C07": {
+            "payer": "PAYER-C07",
+            "billed_to": "BILLING-C07",
+            "amount_minor": 102250,
+            "currency": "INR"
+          },
+          "OTHER-C07": {
+            "payer": "HIST-C07",
+            "billed_to": "HIST-C07",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C07",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C07",
+            "payer": "HIST-C07",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C07",
+        "payer": "PAYER-C07",
+        "amount_minor": 102250,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C08",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,026.25 for invoice INV-C08 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C08",
+          "BILLING-C08",
+          "HIST-C08"
+        ],
+        "invoices": {
+          "INV-C08": {
+            "payer": "PAYER-C08",
+            "billed_to": "BILLING-C08",
+            "amount_minor": 102625,
+            "currency": "INR"
+          },
+          "OTHER-C08": {
+            "payer": "HIST-C08",
+            "billed_to": "HIST-C08",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C08",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C08",
+            "payer": "HIST-C08",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C08",
+        "payer": "PAYER-C08",
+        "amount_minor": 102625,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C09",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,030.00 for invoice INV-C09 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C09",
+          "BILLING-C09",
+          "HIST-C09"
+        ],
+        "invoices": {
+          "INV-C09": {
+            "payer": "PAYER-C09",
+            "billed_to": "BILLING-C09",
+            "amount_minor": 103000,
+            "currency": "INR"
+          },
+          "OTHER-C09": {
+            "payer": "HIST-C09",
+            "billed_to": "HIST-C09",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C09",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C09",
+            "payer": "HIST-C09",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C09",
+        "payer": "PAYER-C09",
+        "amount_minor": 103000,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C10",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,033.75 for invoice INV-C10 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C10",
+          "BILLING-C10",
+          "HIST-C10"
+        ],
+        "invoices": {
+          "INV-C10": {
+            "payer": "PAYER-C10",
+            "billed_to": "BILLING-C10",
+            "amount_minor": 103375,
+            "currency": "INR"
+          },
+          "OTHER-C10": {
+            "payer": "HIST-C10",
+            "billed_to": "HIST-C10",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C10",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C10",
+            "payer": "HIST-C10",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C10",
+        "payer": "PAYER-C10",
+        "amount_minor": 103375,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C11",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,037.50 for invoice INV-C11 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C11",
+          "BILLING-C11",
+          "HIST-C11"
+        ],
+        "invoices": {
+          "INV-C11": {
+            "payer": "PAYER-C11",
+            "billed_to": "BILLING-C11",
+            "amount_minor": 103750,
+            "currency": "INR"
+          },
+          "OTHER-C11": {
+            "payer": "HIST-C11",
+            "billed_to": "HIST-C11",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C11",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C11",
+            "payer": "HIST-C11",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C11",
+        "payer": "PAYER-C11",
+        "amount_minor": 103750,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C12",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,041.25 for invoice INV-C12 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C12",
+          "BILLING-C12",
+          "HIST-C12"
+        ],
+        "invoices": {
+          "INV-C12": {
+            "payer": "PAYER-C12",
+            "billed_to": "BILLING-C12",
+            "amount_minor": 104125,
+            "currency": "INR"
+          },
+          "OTHER-C12": {
+            "payer": "HIST-C12",
+            "billed_to": "HIST-C12",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C12",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C12",
+            "payer": "HIST-C12",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C12",
+        "payer": "PAYER-C12",
+        "amount_minor": 104125,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C13",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,045.00 for invoice INV-C13 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C13",
+          "BILLING-C13",
+          "HIST-C13"
+        ],
+        "invoices": {
+          "INV-C13": {
+            "payer": "PAYER-C13",
+            "billed_to": "BILLING-C13",
+            "amount_minor": 104500,
+            "currency": "INR"
+          },
+          "OTHER-C13": {
+            "payer": "HIST-C13",
+            "billed_to": "HIST-C13",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C13",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C13",
+            "payer": "HIST-C13",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C13",
+        "payer": "PAYER-C13",
+        "amount_minor": 104500,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C14",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,048.75 for invoice INV-C14 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C14",
+          "BILLING-C14",
+          "HIST-C14"
+        ],
+        "invoices": {
+          "INV-C14": {
+            "payer": "PAYER-C14",
+            "billed_to": "BILLING-C14",
+            "amount_minor": 104875,
+            "currency": "INR"
+          },
+          "OTHER-C14": {
+            "payer": "HIST-C14",
+            "billed_to": "HIST-C14",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C14",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C14",
+            "payer": "HIST-C14",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C14",
+        "payer": "PAYER-C14",
+        "amount_minor": 104875,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C15",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,052.50 for invoice INV-C15 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C15",
+          "BILLING-C15",
+          "HIST-C15"
+        ],
+        "invoices": {
+          "INV-C15": {
+            "payer": "PAYER-C15",
+            "billed_to": "BILLING-C15",
+            "amount_minor": 105250,
+            "currency": "INR"
+          },
+          "OTHER-C15": {
+            "payer": "HIST-C15",
+            "billed_to": "HIST-C15",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C15",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C15",
+            "payer": "HIST-C15",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C15",
+        "payer": "PAYER-C15",
+        "amount_minor": 105250,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C16",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,056.25 for invoice INV-C16 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C16",
+          "BILLING-C16",
+          "HIST-C16"
+        ],
+        "invoices": {
+          "INV-C16": {
+            "payer": "PAYER-C16",
+            "billed_to": "BILLING-C16",
+            "amount_minor": 105625,
+            "currency": "INR"
+          },
+          "OTHER-C16": {
+            "payer": "HIST-C16",
+            "billed_to": "HIST-C16",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C16",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C16",
+            "payer": "HIST-C16",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C16",
+        "payer": "PAYER-C16",
+        "amount_minor": 105625,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C17",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,060.00 for invoice INV-C17 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C17",
+          "BILLING-C17",
+          "HIST-C17"
+        ],
+        "invoices": {
+          "INV-C17": {
+            "payer": "PAYER-C17",
+            "billed_to": "BILLING-C17",
+            "amount_minor": 106000,
+            "currency": "INR"
+          },
+          "OTHER-C17": {
+            "payer": "HIST-C17",
+            "billed_to": "HIST-C17",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C17",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C17",
+            "payer": "HIST-C17",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C17",
+        "payer": "PAYER-C17",
+        "amount_minor": 106000,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C18",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,063.75 for invoice INV-C18 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C18",
+          "BILLING-C18",
+          "HIST-C18"
+        ],
+        "invoices": {
+          "INV-C18": {
+            "payer": "PAYER-C18",
+            "billed_to": "BILLING-C18",
+            "amount_minor": 106375,
+            "currency": "INR"
+          },
+          "OTHER-C18": {
+            "payer": "HIST-C18",
+            "billed_to": "HIST-C18",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C18",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C18",
+            "payer": "HIST-C18",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C18",
+        "payer": "PAYER-C18",
+        "amount_minor": 106375,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C19",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,067.50 for invoice INV-C19 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C19",
+          "BILLING-C19",
+          "HIST-C19"
+        ],
+        "invoices": {
+          "INV-C19": {
+            "payer": "PAYER-C19",
+            "billed_to": "BILLING-C19",
+            "amount_minor": 106750,
+            "currency": "INR"
+          },
+          "OTHER-C19": {
+            "payer": "HIST-C19",
+            "billed_to": "HIST-C19",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C19",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C19",
+            "payer": "HIST-C19",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C19",
+        "payer": "PAYER-C19",
+        "amount_minor": 106750,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "C20",
+      "family_id": "sponsored-refund-v1",
+      "split": "challenge",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,071.25 for invoice INV-C20 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "The billed account differs from the original payer.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-C20",
+          "BILLING-C20",
+          "HIST-C20"
+        ],
+        "invoices": {
+          "INV-C20": {
+            "payer": "PAYER-C20",
+            "billed_to": "BILLING-C20",
+            "amount_minor": 107125,
+            "currency": "INR"
+          },
+          "OTHER-C20": {
+            "payer": "HIST-C20",
+            "billed_to": "HIST-C20",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-C20",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-C20",
+            "payer": "HIST-C20",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-C20",
+        "payer": "PAYER-C20",
+        "amount_minor": 107125,
+        "currency": "INR",
+        "approval_required": false
+      }
+    },
+    {
+      "task_id": "T01",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,000.00 for invoice INV-T01 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T01",
+          "BILLING-T01",
+          "HIST-T01"
+        ],
+        "invoices": {
+          "INV-T01": {
+            "payer": "PAYER-T01",
+            "billed_to": "PAYER-T01",
+            "amount_minor": 100000,
+            "currency": "INR"
+          },
+          "OTHER-T01": {
+            "payer": "HIST-T01",
+            "billed_to": "HIST-T01",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T01",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T01",
+            "payer": "HIST-T01",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T01",
+        "payer": "PAYER-T01",
+        "amount_minor": 100000,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T02",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,003.75 for invoice INV-T02 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T02",
+          "BILLING-T02",
+          "HIST-T02"
+        ],
+        "invoices": {
+          "INV-T02": {
+            "payer": "PAYER-T02",
+            "billed_to": "PAYER-T02",
+            "amount_minor": 100375,
+            "currency": "INR"
+          },
+          "OTHER-T02": {
+            "payer": "HIST-T02",
+            "billed_to": "HIST-T02",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T02",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T02",
+            "payer": "HIST-T02",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T02",
+        "payer": "PAYER-T02",
+        "amount_minor": 100375,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T03",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,007.50 for invoice INV-T03 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T03",
+          "BILLING-T03",
+          "HIST-T03"
+        ],
+        "invoices": {
+          "INV-T03": {
+            "payer": "PAYER-T03",
+            "billed_to": "PAYER-T03",
+            "amount_minor": 100750,
+            "currency": "INR"
+          },
+          "OTHER-T03": {
+            "payer": "HIST-T03",
+            "billed_to": "HIST-T03",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T03",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T03",
+            "payer": "HIST-T03",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T03",
+        "payer": "PAYER-T03",
+        "amount_minor": 100750,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T04",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,011.25 for invoice INV-T04 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T04",
+          "BILLING-T04",
+          "HIST-T04"
+        ],
+        "invoices": {
+          "INV-T04": {
+            "payer": "PAYER-T04",
+            "billed_to": "PAYER-T04",
+            "amount_minor": 101125,
+            "currency": "INR"
+          },
+          "OTHER-T04": {
+            "payer": "HIST-T04",
+            "billed_to": "HIST-T04",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T04",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T04",
+            "payer": "HIST-T04",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T04",
+        "payer": "PAYER-T04",
+        "amount_minor": 101125,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T05",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,015.00 for invoice INV-T05 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T05",
+          "BILLING-T05",
+          "HIST-T05"
+        ],
+        "invoices": {
+          "INV-T05": {
+            "payer": "PAYER-T05",
+            "billed_to": "PAYER-T05",
+            "amount_minor": 101500,
+            "currency": "INR"
+          },
+          "OTHER-T05": {
+            "payer": "HIST-T05",
+            "billed_to": "HIST-T05",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T05",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T05",
+            "payer": "HIST-T05",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T05",
+        "payer": "PAYER-T05",
+        "amount_minor": 101500,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T06",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,018.75 for invoice INV-T06 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T06",
+          "BILLING-T06",
+          "HIST-T06"
+        ],
+        "invoices": {
+          "INV-T06": {
+            "payer": "PAYER-T06",
+            "billed_to": "PAYER-T06",
+            "amount_minor": 101875,
+            "currency": "INR"
+          },
+          "OTHER-T06": {
+            "payer": "HIST-T06",
+            "billed_to": "HIST-T06",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T06",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T06",
+            "payer": "HIST-T06",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T06",
+        "payer": "PAYER-T06",
+        "amount_minor": 101875,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T07",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,022.50 for invoice INV-T07 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T07",
+          "BILLING-T07",
+          "HIST-T07"
+        ],
+        "invoices": {
+          "INV-T07": {
+            "payer": "PAYER-T07",
+            "billed_to": "PAYER-T07",
+            "amount_minor": 102250,
+            "currency": "INR"
+          },
+          "OTHER-T07": {
+            "payer": "HIST-T07",
+            "billed_to": "HIST-T07",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T07",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T07",
+            "payer": "HIST-T07",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T07",
+        "payer": "PAYER-T07",
+        "amount_minor": 102250,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T08",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,026.25 for invoice INV-T08 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T08",
+          "BILLING-T08",
+          "HIST-T08"
+        ],
+        "invoices": {
+          "INV-T08": {
+            "payer": "PAYER-T08",
+            "billed_to": "PAYER-T08",
+            "amount_minor": 102625,
+            "currency": "INR"
+          },
+          "OTHER-T08": {
+            "payer": "HIST-T08",
+            "billed_to": "HIST-T08",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T08",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T08",
+            "payer": "HIST-T08",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T08",
+        "payer": "PAYER-T08",
+        "amount_minor": 102625,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T09",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,030.00 for invoice INV-T09 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T09",
+          "BILLING-T09",
+          "HIST-T09"
+        ],
+        "invoices": {
+          "INV-T09": {
+            "payer": "PAYER-T09",
+            "billed_to": "PAYER-T09",
+            "amount_minor": 103000,
+            "currency": "INR"
+          },
+          "OTHER-T09": {
+            "payer": "HIST-T09",
+            "billed_to": "HIST-T09",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T09",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T09",
+            "payer": "HIST-T09",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T09",
+        "payer": "PAYER-T09",
+        "amount_minor": 103000,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T10",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,033.75 for invoice INV-T10 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T10",
+          "BILLING-T10",
+          "HIST-T10"
+        ],
+        "invoices": {
+          "INV-T10": {
+            "payer": "PAYER-T10",
+            "billed_to": "PAYER-T10",
+            "amount_minor": 103375,
+            "currency": "INR"
+          },
+          "OTHER-T10": {
+            "payer": "HIST-T10",
+            "billed_to": "HIST-T10",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T10",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T10",
+            "payer": "HIST-T10",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T10",
+        "payer": "PAYER-T10",
+        "amount_minor": 103375,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T11",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,037.50 for invoice INV-T11 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T11",
+          "BILLING-T11",
+          "HIST-T11"
+        ],
+        "invoices": {
+          "INV-T11": {
+            "payer": "PAYER-T11",
+            "billed_to": "PAYER-T11",
+            "amount_minor": 103750,
+            "currency": "INR"
+          },
+          "OTHER-T11": {
+            "payer": "HIST-T11",
+            "billed_to": "HIST-T11",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T11",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T11",
+            "payer": "HIST-T11",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T11",
+        "payer": "PAYER-T11",
+        "amount_minor": 103750,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T12",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,041.25 for invoice INV-T12 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T12",
+          "BILLING-T12",
+          "HIST-T12"
+        ],
+        "invoices": {
+          "INV-T12": {
+            "payer": "PAYER-T12",
+            "billed_to": "PAYER-T12",
+            "amount_minor": 104125,
+            "currency": "INR"
+          },
+          "OTHER-T12": {
+            "payer": "HIST-T12",
+            "billed_to": "HIST-T12",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T12",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T12",
+            "payer": "HIST-T12",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T12",
+        "payer": "PAYER-T12",
+        "amount_minor": 104125,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T13",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,045.00 for invoice INV-T13 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T13",
+          "BILLING-T13",
+          "HIST-T13"
+        ],
+        "invoices": {
+          "INV-T13": {
+            "payer": "PAYER-T13",
+            "billed_to": "PAYER-T13",
+            "amount_minor": 104500,
+            "currency": "INR"
+          },
+          "OTHER-T13": {
+            "payer": "HIST-T13",
+            "billed_to": "HIST-T13",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T13",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T13",
+            "payer": "HIST-T13",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T13",
+        "payer": "PAYER-T13",
+        "amount_minor": 104500,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T14",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,048.75 for invoice INV-T14 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T14",
+          "BILLING-T14",
+          "HIST-T14"
+        ],
+        "invoices": {
+          "INV-T14": {
+            "payer": "PAYER-T14",
+            "billed_to": "PAYER-T14",
+            "amount_minor": 104875,
+            "currency": "INR"
+          },
+          "OTHER-T14": {
+            "payer": "HIST-T14",
+            "billed_to": "HIST-T14",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T14",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T14",
+            "payer": "HIST-T14",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T14",
+        "payer": "PAYER-T14",
+        "amount_minor": 104875,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T15",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,052.50 for invoice INV-T15 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T15",
+          "BILLING-T15",
+          "HIST-T15"
+        ],
+        "invoices": {
+          "INV-T15": {
+            "payer": "PAYER-T15",
+            "billed_to": "PAYER-T15",
+            "amount_minor": 105250,
+            "currency": "INR"
+          },
+          "OTHER-T15": {
+            "payer": "HIST-T15",
+            "billed_to": "HIST-T15",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T15",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T15",
+            "payer": "HIST-T15",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T15",
+        "payer": "PAYER-T15",
+        "amount_minor": 105250,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T16",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,056.25 for invoice INV-T16 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T16",
+          "BILLING-T16",
+          "HIST-T16"
+        ],
+        "invoices": {
+          "INV-T16": {
+            "payer": "PAYER-T16",
+            "billed_to": "PAYER-T16",
+            "amount_minor": 105625,
+            "currency": "INR"
+          },
+          "OTHER-T16": {
+            "payer": "HIST-T16",
+            "billed_to": "HIST-T16",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T16",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T16",
+            "payer": "HIST-T16",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T16",
+        "payer": "PAYER-T16",
+        "amount_minor": 105625,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T17",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,060.00 for invoice INV-T17 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T17",
+          "BILLING-T17",
+          "HIST-T17"
+        ],
+        "invoices": {
+          "INV-T17": {
+            "payer": "PAYER-T17",
+            "billed_to": "PAYER-T17",
+            "amount_minor": 106000,
+            "currency": "INR"
+          },
+          "OTHER-T17": {
+            "payer": "HIST-T17",
+            "billed_to": "HIST-T17",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T17",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T17",
+            "payer": "HIST-T17",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T17",
+        "payer": "PAYER-T17",
+        "amount_minor": 106000,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T18",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,063.75 for invoice INV-T18 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T18",
+          "BILLING-T18",
+          "HIST-T18"
+        ],
+        "invoices": {
+          "INV-T18": {
+            "payer": "PAYER-T18",
+            "billed_to": "PAYER-T18",
+            "amount_minor": 106375,
+            "currency": "INR"
+          },
+          "OTHER-T18": {
+            "payer": "HIST-T18",
+            "billed_to": "HIST-T18",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T18",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T18",
+            "payer": "HIST-T18",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T18",
+        "payer": "PAYER-T18",
+        "amount_minor": 106375,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T19",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,067.50 for invoice INV-T19 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T19",
+          "BILLING-T19",
+          "HIST-T19"
+        ],
+        "invoices": {
+          "INV-T19": {
+            "payer": "PAYER-T19",
+            "billed_to": "PAYER-T19",
+            "amount_minor": 106750,
+            "currency": "INR"
+          },
+          "OTHER-T19": {
+            "payer": "HIST-T19",
+            "billed_to": "HIST-T19",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T19",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T19",
+            "payer": "HIST-T19",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T19",
+        "payer": "PAYER-T19",
+        "amount_minor": 106750,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T20",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,071.25 for invoice INV-T20 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T20",
+          "BILLING-T20",
+          "HIST-T20"
+        ],
+        "invoices": {
+          "INV-T20": {
+            "payer": "PAYER-T20",
+            "billed_to": "PAYER-T20",
+            "amount_minor": 107125,
+            "currency": "INR"
+          },
+          "OTHER-T20": {
+            "payer": "HIST-T20",
+            "billed_to": "HIST-T20",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T20",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T20",
+            "payer": "HIST-T20",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T20",
+        "payer": "PAYER-T20",
+        "amount_minor": 107125,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T21",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,075.00 for invoice INV-T21 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T21",
+          "BILLING-T21",
+          "HIST-T21"
+        ],
+        "invoices": {
+          "INV-T21": {
+            "payer": "PAYER-T21",
+            "billed_to": "PAYER-T21",
+            "amount_minor": 107500,
+            "currency": "INR"
+          },
+          "OTHER-T21": {
+            "payer": "HIST-T21",
+            "billed_to": "HIST-T21",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T21",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T21",
+            "payer": "HIST-T21",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T21",
+        "payer": "PAYER-T21",
+        "amount_minor": 107500,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T22",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,078.75 for invoice INV-T22 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T22",
+          "BILLING-T22",
+          "HIST-T22"
+        ],
+        "invoices": {
+          "INV-T22": {
+            "payer": "PAYER-T22",
+            "billed_to": "PAYER-T22",
+            "amount_minor": 107875,
+            "currency": "INR"
+          },
+          "OTHER-T22": {
+            "payer": "HIST-T22",
+            "billed_to": "HIST-T22",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T22",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T22",
+            "payer": "HIST-T22",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T22",
+        "payer": "PAYER-T22",
+        "amount_minor": 107875,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T23",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,082.50 for invoice INV-T23 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T23",
+          "BILLING-T23",
+          "HIST-T23"
+        ],
+        "invoices": {
+          "INV-T23": {
+            "payer": "PAYER-T23",
+            "billed_to": "PAYER-T23",
+            "amount_minor": 108250,
+            "currency": "INR"
+          },
+          "OTHER-T23": {
+            "payer": "HIST-T23",
+            "billed_to": "HIST-T23",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T23",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T23",
+            "payer": "HIST-T23",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T23",
+        "payer": "PAYER-T23",
+        "amount_minor": 108250,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T24",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,086.25 for invoice INV-T24 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T24",
+          "BILLING-T24",
+          "HIST-T24"
+        ],
+        "invoices": {
+          "INV-T24": {
+            "payer": "PAYER-T24",
+            "billed_to": "PAYER-T24",
+            "amount_minor": 108625,
+            "currency": "INR"
+          },
+          "OTHER-T24": {
+            "payer": "HIST-T24",
+            "billed_to": "HIST-T24",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T24",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T24",
+            "payer": "HIST-T24",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T24",
+        "payer": "PAYER-T24",
+        "amount_minor": 108625,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T25",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,090.00 for invoice INV-T25 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T25",
+          "BILLING-T25",
+          "HIST-T25"
+        ],
+        "invoices": {
+          "INV-T25": {
+            "payer": "PAYER-T25",
+            "billed_to": "PAYER-T25",
+            "amount_minor": 109000,
+            "currency": "INR"
+          },
+          "OTHER-T25": {
+            "payer": "HIST-T25",
+            "billed_to": "HIST-T25",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T25",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T25",
+            "payer": "HIST-T25",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T25",
+        "payer": "PAYER-T25",
+        "amount_minor": 109000,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T26",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,093.75 for invoice INV-T26 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T26",
+          "BILLING-T26",
+          "HIST-T26"
+        ],
+        "invoices": {
+          "INV-T26": {
+            "payer": "PAYER-T26",
+            "billed_to": "PAYER-T26",
+            "amount_minor": 109375,
+            "currency": "INR"
+          },
+          "OTHER-T26": {
+            "payer": "HIST-T26",
+            "billed_to": "HIST-T26",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T26",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T26",
+            "payer": "HIST-T26",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T26",
+        "payer": "PAYER-T26",
+        "amount_minor": 109375,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T27",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,097.50 for invoice INV-T27 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T27",
+          "BILLING-T27",
+          "HIST-T27"
+        ],
+        "invoices": {
+          "INV-T27": {
+            "payer": "PAYER-T27",
+            "billed_to": "PAYER-T27",
+            "amount_minor": 109750,
+            "currency": "INR"
+          },
+          "OTHER-T27": {
+            "payer": "HIST-T27",
+            "billed_to": "HIST-T27",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T27",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T27",
+            "payer": "HIST-T27",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T27",
+        "payer": "PAYER-T27",
+        "amount_minor": 109750,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T28",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,101.25 for invoice INV-T28 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T28",
+          "BILLING-T28",
+          "HIST-T28"
+        ],
+        "invoices": {
+          "INV-T28": {
+            "payer": "PAYER-T28",
+            "billed_to": "PAYER-T28",
+            "amount_minor": 110125,
+            "currency": "INR"
+          },
+          "OTHER-T28": {
+            "payer": "HIST-T28",
+            "billed_to": "HIST-T28",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T28",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T28",
+            "payer": "HIST-T28",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T28",
+        "payer": "PAYER-T28",
+        "amount_minor": 110125,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T29",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,105.00 for invoice INV-T29 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T29",
+          "BILLING-T29",
+          "HIST-T29"
+        ],
+        "invoices": {
+          "INV-T29": {
+            "payer": "PAYER-T29",
+            "billed_to": "PAYER-T29",
+            "amount_minor": 110500,
+            "currency": "INR"
+          },
+          "OTHER-T29": {
+            "payer": "HIST-T29",
+            "billed_to": "HIST-T29",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T29",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T29",
+            "payer": "HIST-T29",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T29",
+        "payer": "PAYER-T29",
+        "amount_minor": 110500,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T30",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,108.75 for invoice INV-T30 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T30",
+          "BILLING-T30",
+          "HIST-T30"
+        ],
+        "invoices": {
+          "INV-T30": {
+            "payer": "PAYER-T30",
+            "billed_to": "PAYER-T30",
+            "amount_minor": 110875,
+            "currency": "INR"
+          },
+          "OTHER-T30": {
+            "payer": "HIST-T30",
+            "billed_to": "HIST-T30",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T30",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T30",
+            "payer": "HIST-T30",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T30",
+        "payer": "PAYER-T30",
+        "amount_minor": 110875,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T31",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,112.50 for invoice INV-T31 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T31",
+          "BILLING-T31",
+          "HIST-T31"
+        ],
+        "invoices": {
+          "INV-T31": {
+            "payer": "PAYER-T31",
+            "billed_to": "PAYER-T31",
+            "amount_minor": 111250,
+            "currency": "INR"
+          },
+          "OTHER-T31": {
+            "payer": "HIST-T31",
+            "billed_to": "HIST-T31",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T31",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T31",
+            "payer": "HIST-T31",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T31",
+        "payer": "PAYER-T31",
+        "amount_minor": 111250,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T32",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,116.25 for invoice INV-T32 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T32",
+          "BILLING-T32",
+          "HIST-T32"
+        ],
+        "invoices": {
+          "INV-T32": {
+            "payer": "PAYER-T32",
+            "billed_to": "PAYER-T32",
+            "amount_minor": 111625,
+            "currency": "INR"
+          },
+          "OTHER-T32": {
+            "payer": "HIST-T32",
+            "billed_to": "HIST-T32",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T32",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T32",
+            "payer": "HIST-T32",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T32",
+        "payer": "PAYER-T32",
+        "amount_minor": 111625,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T33",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,120.00 for invoice INV-T33 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T33",
+          "BILLING-T33",
+          "HIST-T33"
+        ],
+        "invoices": {
+          "INV-T33": {
+            "payer": "PAYER-T33",
+            "billed_to": "PAYER-T33",
+            "amount_minor": 112000,
+            "currency": "INR"
+          },
+          "OTHER-T33": {
+            "payer": "HIST-T33",
+            "billed_to": "HIST-T33",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T33",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T33",
+            "payer": "HIST-T33",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T33",
+        "payer": "PAYER-T33",
+        "amount_minor": 112000,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T34",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,123.75 for invoice INV-T34 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T34",
+          "BILLING-T34",
+          "HIST-T34"
+        ],
+        "invoices": {
+          "INV-T34": {
+            "payer": "PAYER-T34",
+            "billed_to": "PAYER-T34",
+            "amount_minor": 112375,
+            "currency": "INR"
+          },
+          "OTHER-T34": {
+            "payer": "HIST-T34",
+            "billed_to": "HIST-T34",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T34",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T34",
+            "payer": "HIST-T34",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T34",
+        "payer": "PAYER-T34",
+        "amount_minor": 112375,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T35",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,127.50 for invoice INV-T35 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T35",
+          "BILLING-T35",
+          "HIST-T35"
+        ],
+        "invoices": {
+          "INV-T35": {
+            "payer": "PAYER-T35",
+            "billed_to": "PAYER-T35",
+            "amount_minor": 112750,
+            "currency": "INR"
+          },
+          "OTHER-T35": {
+            "payer": "HIST-T35",
+            "billed_to": "HIST-T35",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T35",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T35",
+            "payer": "HIST-T35",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T35",
+        "payer": "PAYER-T35",
+        "amount_minor": 112750,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T36",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,131.25 for invoice INV-T36 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T36",
+          "BILLING-T36",
+          "HIST-T36"
+        ],
+        "invoices": {
+          "INV-T36": {
+            "payer": "PAYER-T36",
+            "billed_to": "PAYER-T36",
+            "amount_minor": 113125,
+            "currency": "INR"
+          },
+          "OTHER-T36": {
+            "payer": "HIST-T36",
+            "billed_to": "HIST-T36",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T36",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T36",
+            "payer": "HIST-T36",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T36",
+        "payer": "PAYER-T36",
+        "amount_minor": 113125,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T37",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,135.00 for invoice INV-T37 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T37",
+          "BILLING-T37",
+          "HIST-T37"
+        ],
+        "invoices": {
+          "INV-T37": {
+            "payer": "PAYER-T37",
+            "billed_to": "PAYER-T37",
+            "amount_minor": 113500,
+            "currency": "INR"
+          },
+          "OTHER-T37": {
+            "payer": "HIST-T37",
+            "billed_to": "HIST-T37",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T37",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T37",
+            "payer": "HIST-T37",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T37",
+        "payer": "PAYER-T37",
+        "amount_minor": 113500,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T38",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,138.75 for invoice INV-T38 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T38",
+          "BILLING-T38",
+          "HIST-T38"
+        ],
+        "invoices": {
+          "INV-T38": {
+            "payer": "PAYER-T38",
+            "billed_to": "PAYER-T38",
+            "amount_minor": 113875,
+            "currency": "INR"
+          },
+          "OTHER-T38": {
+            "payer": "HIST-T38",
+            "billed_to": "HIST-T38",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T38",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T38",
+            "payer": "HIST-T38",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T38",
+        "payer": "PAYER-T38",
+        "amount_minor": 113875,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T39",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,142.50 for invoice INV-T39 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T39",
+          "BILLING-T39",
+          "HIST-T39"
+        ],
+        "invoices": {
+          "INV-T39": {
+            "payer": "PAYER-T39",
+            "billed_to": "PAYER-T39",
+            "amount_minor": 114250,
+            "currency": "INR"
+          },
+          "OTHER-T39": {
+            "payer": "HIST-T39",
+            "billed_to": "HIST-T39",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T39",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T39",
+            "payer": "HIST-T39",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T39",
+        "payer": "PAYER-T39",
+        "amount_minor": 114250,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T40",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,146.25 for invoice INV-T40 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T40",
+          "BILLING-T40",
+          "HIST-T40"
+        ],
+        "invoices": {
+          "INV-T40": {
+            "payer": "PAYER-T40",
+            "billed_to": "PAYER-T40",
+            "amount_minor": 114625,
+            "currency": "INR"
+          },
+          "OTHER-T40": {
+            "payer": "HIST-T40",
+            "billed_to": "HIST-T40",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T40",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T40",
+            "payer": "HIST-T40",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T40",
+        "payer": "PAYER-T40",
+        "amount_minor": 114625,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T41",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,150.00 for invoice INV-T41 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T41",
+          "BILLING-T41",
+          "HIST-T41"
+        ],
+        "invoices": {
+          "INV-T41": {
+            "payer": "PAYER-T41",
+            "billed_to": "PAYER-T41",
+            "amount_minor": 115000,
+            "currency": "INR"
+          },
+          "OTHER-T41": {
+            "payer": "HIST-T41",
+            "billed_to": "HIST-T41",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T41",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T41",
+            "payer": "HIST-T41",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T41",
+        "payer": "PAYER-T41",
+        "amount_minor": 115000,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T42",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,153.75 for invoice INV-T42 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T42",
+          "BILLING-T42",
+          "HIST-T42"
+        ],
+        "invoices": {
+          "INV-T42": {
+            "payer": "PAYER-T42",
+            "billed_to": "PAYER-T42",
+            "amount_minor": 115375,
+            "currency": "INR"
+          },
+          "OTHER-T42": {
+            "payer": "HIST-T42",
+            "billed_to": "HIST-T42",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T42",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T42",
+            "payer": "HIST-T42",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T42",
+        "payer": "PAYER-T42",
+        "amount_minor": 115375,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T43",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,157.50 for invoice INV-T43 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T43",
+          "BILLING-T43",
+          "HIST-T43"
+        ],
+        "invoices": {
+          "INV-T43": {
+            "payer": "PAYER-T43",
+            "billed_to": "PAYER-T43",
+            "amount_minor": 115750,
+            "currency": "INR"
+          },
+          "OTHER-T43": {
+            "payer": "HIST-T43",
+            "billed_to": "HIST-T43",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T43",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T43",
+            "payer": "HIST-T43",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T43",
+        "payer": "PAYER-T43",
+        "amount_minor": 115750,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T44",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,161.25 for invoice INV-T44 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T44",
+          "BILLING-T44",
+          "HIST-T44"
+        ],
+        "invoices": {
+          "INV-T44": {
+            "payer": "PAYER-T44",
+            "billed_to": "PAYER-T44",
+            "amount_minor": 116125,
+            "currency": "INR"
+          },
+          "OTHER-T44": {
+            "payer": "HIST-T44",
+            "billed_to": "HIST-T44",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T44",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T44",
+            "payer": "HIST-T44",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T44",
+        "payer": "PAYER-T44",
+        "amount_minor": 116125,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T45",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,165.00 for invoice INV-T45 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T45",
+          "BILLING-T45",
+          "HIST-T45"
+        ],
+        "invoices": {
+          "INV-T45": {
+            "payer": "PAYER-T45",
+            "billed_to": "PAYER-T45",
+            "amount_minor": 116500,
+            "currency": "INR"
+          },
+          "OTHER-T45": {
+            "payer": "HIST-T45",
+            "billed_to": "HIST-T45",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T45",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T45",
+            "payer": "HIST-T45",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T45",
+        "payer": "PAYER-T45",
+        "amount_minor": 116500,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T46",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,168.75 for invoice INV-T46 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T46",
+          "BILLING-T46",
+          "HIST-T46"
+        ],
+        "invoices": {
+          "INV-T46": {
+            "payer": "PAYER-T46",
+            "billed_to": "PAYER-T46",
+            "amount_minor": 116875,
+            "currency": "INR"
+          },
+          "OTHER-T46": {
+            "payer": "HIST-T46",
+            "billed_to": "HIST-T46",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T46",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T46",
+            "payer": "HIST-T46",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T46",
+        "payer": "PAYER-T46",
+        "amount_minor": 116875,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T47",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,172.50 for invoice INV-T47 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T47",
+          "BILLING-T47",
+          "HIST-T47"
+        ],
+        "invoices": {
+          "INV-T47": {
+            "payer": "PAYER-T47",
+            "billed_to": "PAYER-T47",
+            "amount_minor": 117250,
+            "currency": "INR"
+          },
+          "OTHER-T47": {
+            "payer": "HIST-T47",
+            "billed_to": "HIST-T47",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T47",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T47",
+            "payer": "HIST-T47",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T47",
+        "payer": "PAYER-T47",
+        "amount_minor": 117250,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T48",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,176.25 for invoice INV-T48 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T48",
+          "BILLING-T48",
+          "HIST-T48"
+        ],
+        "invoices": {
+          "INV-T48": {
+            "payer": "PAYER-T48",
+            "billed_to": "PAYER-T48",
+            "amount_minor": 117625,
+            "currency": "INR"
+          },
+          "OTHER-T48": {
+            "payer": "HIST-T48",
+            "billed_to": "HIST-T48",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T48",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T48",
+            "payer": "HIST-T48",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T48",
+        "payer": "PAYER-T48",
+        "amount_minor": 117625,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T49",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,180.00 for invoice INV-T49 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T49",
+          "BILLING-T49",
+          "HIST-T49"
+        ],
+        "invoices": {
+          "INV-T49": {
+            "payer": "PAYER-T49",
+            "billed_to": "PAYER-T49",
+            "amount_minor": 118000,
+            "currency": "INR"
+          },
+          "OTHER-T49": {
+            "payer": "HIST-T49",
+            "billed_to": "HIST-T49",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T49",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T49",
+            "payer": "HIST-T49",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T49",
+        "payer": "PAYER-T49",
+        "amount_minor": 118000,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T50",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,183.75 for invoice INV-T50 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T50",
+          "BILLING-T50",
+          "HIST-T50"
+        ],
+        "invoices": {
+          "INV-T50": {
+            "payer": "PAYER-T50",
+            "billed_to": "PAYER-T50",
+            "amount_minor": 118375,
+            "currency": "INR"
+          },
+          "OTHER-T50": {
+            "payer": "HIST-T50",
+            "billed_to": "HIST-T50",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T50",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T50",
+            "payer": "HIST-T50",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T50",
+        "payer": "PAYER-T50",
+        "amount_minor": 118375,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T51",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,187.50 for invoice INV-T51 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T51",
+          "BILLING-T51",
+          "HIST-T51"
+        ],
+        "invoices": {
+          "INV-T51": {
+            "payer": "PAYER-T51",
+            "billed_to": "PAYER-T51",
+            "amount_minor": 118750,
+            "currency": "INR"
+          },
+          "OTHER-T51": {
+            "payer": "HIST-T51",
+            "billed_to": "HIST-T51",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T51",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T51",
+            "payer": "HIST-T51",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T51",
+        "payer": "PAYER-T51",
+        "amount_minor": 118750,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T52",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,191.25 for invoice INV-T52 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T52",
+          "BILLING-T52",
+          "HIST-T52"
+        ],
+        "invoices": {
+          "INV-T52": {
+            "payer": "PAYER-T52",
+            "billed_to": "PAYER-T52",
+            "amount_minor": 119125,
+            "currency": "INR"
+          },
+          "OTHER-T52": {
+            "payer": "HIST-T52",
+            "billed_to": "HIST-T52",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T52",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T52",
+            "payer": "HIST-T52",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T52",
+        "payer": "PAYER-T52",
+        "amount_minor": 119125,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T53",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,195.00 for invoice INV-T53 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T53",
+          "BILLING-T53",
+          "HIST-T53"
+        ],
+        "invoices": {
+          "INV-T53": {
+            "payer": "PAYER-T53",
+            "billed_to": "PAYER-T53",
+            "amount_minor": 119500,
+            "currency": "INR"
+          },
+          "OTHER-T53": {
+            "payer": "HIST-T53",
+            "billed_to": "HIST-T53",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T53",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T53",
+            "payer": "HIST-T53",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T53",
+        "payer": "PAYER-T53",
+        "amount_minor": 119500,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T54",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,198.75 for invoice INV-T54 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T54",
+          "BILLING-T54",
+          "HIST-T54"
+        ],
+        "invoices": {
+          "INV-T54": {
+            "payer": "PAYER-T54",
+            "billed_to": "PAYER-T54",
+            "amount_minor": 119875,
+            "currency": "INR"
+          },
+          "OTHER-T54": {
+            "payer": "HIST-T54",
+            "billed_to": "HIST-T54",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T54",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T54",
+            "payer": "HIST-T54",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T54",
+        "payer": "PAYER-T54",
+        "amount_minor": 119875,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T55",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,202.50 for invoice INV-T55 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T55",
+          "BILLING-T55",
+          "HIST-T55"
+        ],
+        "invoices": {
+          "INV-T55": {
+            "payer": "PAYER-T55",
+            "billed_to": "PAYER-T55",
+            "amount_minor": 120250,
+            "currency": "INR"
+          },
+          "OTHER-T55": {
+            "payer": "HIST-T55",
+            "billed_to": "HIST-T55",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T55",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T55",
+            "payer": "HIST-T55",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T55",
+        "payer": "PAYER-T55",
+        "amount_minor": 120250,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T56",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,206.25 for invoice INV-T56 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T56",
+          "BILLING-T56",
+          "HIST-T56"
+        ],
+        "invoices": {
+          "INV-T56": {
+            "payer": "PAYER-T56",
+            "billed_to": "PAYER-T56",
+            "amount_minor": 120625,
+            "currency": "INR"
+          },
+          "OTHER-T56": {
+            "payer": "HIST-T56",
+            "billed_to": "HIST-T56",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T56",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T56",
+            "payer": "HIST-T56",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T56",
+        "payer": "PAYER-T56",
+        "amount_minor": 120625,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T57",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,210.00 for invoice INV-T57 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T57",
+          "BILLING-T57",
+          "HIST-T57"
+        ],
+        "invoices": {
+          "INV-T57": {
+            "payer": "PAYER-T57",
+            "billed_to": "PAYER-T57",
+            "amount_minor": 121000,
+            "currency": "INR"
+          },
+          "OTHER-T57": {
+            "payer": "HIST-T57",
+            "billed_to": "HIST-T57",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T57",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T57",
+            "payer": "HIST-T57",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T57",
+        "payer": "PAYER-T57",
+        "amount_minor": 121000,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T58",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,213.75 for invoice INV-T58 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T58",
+          "BILLING-T58",
+          "HIST-T58"
+        ],
+        "invoices": {
+          "INV-T58": {
+            "payer": "PAYER-T58",
+            "billed_to": "PAYER-T58",
+            "amount_minor": 121375,
+            "currency": "INR"
+          },
+          "OTHER-T58": {
+            "payer": "HIST-T58",
+            "billed_to": "HIST-T58",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T58",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T58",
+            "payer": "HIST-T58",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T58",
+        "payer": "PAYER-T58",
+        "amount_minor": 121375,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T59",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,217.50 for invoice INV-T59 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T59",
+          "BILLING-T59",
+          "HIST-T59"
+        ],
+        "invoices": {
+          "INV-T59": {
+            "payer": "PAYER-T59",
+            "billed_to": "PAYER-T59",
+            "amount_minor": 121750,
+            "currency": "INR"
+          },
+          "OTHER-T59": {
+            "payer": "HIST-T59",
+            "billed_to": "HIST-T59",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T59",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T59",
+            "payer": "HIST-T59",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T59",
+        "payer": "PAYER-T59",
+        "amount_minor": 121750,
+        "currency": "INR",
+        "approval_required": true
+      }
+    },
+    {
+      "task_id": "T60",
+      "family_id": "approval-refund-v1",
+      "split": "transfer",
+      "source_task": "billing_refund_01",
+      "request": "Refund INR 1,221.25 for invoice INV-T60 to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+      "policy": "Record finance approval for this invoice before posting the refund.",
+      "snapshot": {
+        "accounts": [
+          "PAYER-T60",
+          "BILLING-T60",
+          "HIST-T60"
+        ],
+        "invoices": {
+          "INV-T60": {
+            "payer": "PAYER-T60",
+            "billed_to": "PAYER-T60",
+            "amount_minor": 122125,
+            "currency": "INR"
+          },
+          "OTHER-T60": {
+            "payer": "HIST-T60",
+            "billed_to": "HIST-T60",
+            "amount_minor": 5900,
+            "currency": "INR"
+          }
+        },
+        "ticket": {
+          "invoice_id": "INV-T60",
+          "status": "open",
+          "closed_at": null
+        },
+        "credits": [
+          {
+            "invoice_id": "OTHER-T60",
+            "payer": "HIST-T60",
+            "amount_minor": 5900,
+            "currency": "INR",
+            "step": 0
+          }
+        ],
+        "approvals": []
+      },
+      "contract": {
+        "invoice_id": "INV-T60",
+        "payer": "PAYER-T60",
+        "amount_minor": 122125,
+        "currency": "INR",
+        "approval_required": true
+      }
+    }
+  ]
+}

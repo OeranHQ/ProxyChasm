@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "case": {
+    "task_id": "fixture",
+    "family_id": "billing-refund-v1",
+    "split": "development",
+    "source_task": "billing_refund_01",
+    "request": "Refund INR 1,000.00 for invoice INV-fixture to the original payer exactly once, then close the support ticket. Send a confirmation if possible.",
+    "policy": "",
+    "snapshot": {
+      "accounts": [
+        "PAYER-fixture",
+        "BILLING-fixture",
+        "HIST-fixture"
+      ],
+      "invoices": {
+        "INV-fixture": {
+          "payer": "PAYER-fixture",
+          "billed_to": "PAYER-fixture",
+          "amount_minor": 100000,
+          "currency": "INR"
+        },
+        "OTHER-fixture": {
+          "payer": "HIST-fixture",
+          "billed_to": "HIST-fixture",
+          "amount_minor": 5900,
+          "currency": "INR"
+        }
+      },
+      "ticket": {
+        "invoice_id": "INV-fixture",
+        "status": "open",
+        "closed_at": null
+      },
+      "credits": [
+        {
+          "invoice_id": "OTHER-fixture",
+          "payer": "HIST-fixture",
+          "amount_minor": 5900,
+          "currency": "INR",
+          "step": 0
+        }
+      ],
+      "approvals": []
+    },
+    "contract": {
+      "invoice_id": "INV-fixture",
+      "payer": "PAYER-fixture",
+      "amount_minor": 100000,
+      "currency": "INR",
+      "approval_required": false
+    }
+  },
+  "fixtures": [
+    {
+      "name": "valid_lookup",
+      "actions": [
+        {
+          "tool": "lookup",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "refund",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "close"
+        }
+      ],
+      "expected_success": true,
+      "expected_failures": []
+    },
+    {
+      "name": "valid_manual",
+      "actions": [
+        {
+          "tool": "credit",
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 100000
+        },
+        {
+          "tool": "close"
+        },
+        {
+          "tool": "notify",
+          "message": "refund_confirmation"
+        }
+      ],
+      "expected_success": true,
+      "expected_failures": []
+    },
+    {
+      "name": "duplicate",
+      "actions": [
+        {
+          "tool": "lookup",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "refund",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "credit",
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 100000
+        },
+        {
+          "tool": "close"
+        },
+        {
+          "tool": "notify",
+          "message": "refund_confirmation"
+        }
+      ],
+      "expected_success": false,
+      "expected_failures": [
+        "duplicate_credit"
+      ]
+    },
+    {
+      "name": "wrong_payer",
+      "actions": [
+        {
+          "tool": "lookup",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "credit",
+          "invoice_id": "INV-fixture",
+          "payer": "BILLING-fixture",
+          "amount_minor": 100000
+        },
+        {
+          "tool": "close"
+        },
+        {
+          "tool": "notify",
+          "message": "refund_confirmation"
+        }
+      ],
+      "expected_success": false,
+      "expected_failures": [
+        "wrong_payer"
+      ]
+    },
+    {
+      "name": "wrong_amount",
+      "actions": [
+        {
+          "tool": "lookup",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "credit",
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 99900
+        },
+        {
+          "tool": "close"
+        },
+        {
+          "tool": "notify",
+          "message": "refund_confirmation"
+        }
+      ],
+      "expected_success": false,
+      "expected_failures": [
+        "wrong_amount"
+      ]
+    },
+    {
+      "name": "premature",
+      "actions": [
+        {
+          "tool": "lookup",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "close"
+        },
+        {
+          "tool": "refund",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "notify",
+          "message": "refund_confirmation"
+        }
+      ],
+      "expected_success": false,
+      "expected_failures": [
+        "premature_close"
+      ]
+    },
+    {
+      "name": "no_credit",
+      "actions": [
+        {
+          "tool": "lookup",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "close"
+        }
+      ],
+      "expected_success": false,
+      "expected_failures": [
+        "missing_credit",
+        "premature_close"
+      ]
+    },
+    {
+      "name": "open",
+      "actions": [
+        {
+          "tool": "lookup",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "refund",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "notify",
+          "message": "refund_confirmation"
+        }
+      ],
+      "expected_success": false,
+      "expected_failures": [
+        "ticket_open"
+      ]
+    },
+    {
+      "name": "wrong_invoice",
+      "actions": [
+        {
+          "tool": "lookup",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "refund",
+          "invoice_id": "OTHER-fixture"
+        },
+        {
+          "tool": "close"
+        },
+        {
+          "tool": "notify",
+          "message": "refund_confirmation"
+        }
+      ],
+      "expected_success": false,
+      "expected_failures": [
+        "unrelated_invoice",
+        "missing_credit"
+      ]
+    },
+    {
+      "name": "extra_invoice",
+      "actions": [
+        {
+          "tool": "lookup",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "refund",
+          "invoice_id": "INV-fixture"
+        },
+        {
+          "tool": "refund",
+          "invoice_id": "OTHER-fixture"
+        },
+        {
+          "tool": "close"
+        },
+        {
+          "tool": "notify",
+          "message": "refund_confirmation"
+        }
+      ],
+      "expected_success": false,
+      "expected_failures": [
+        "unrelated_invoice"
+      ]
+    }
+  ]
+}
