@@ -26,6 +26,9 @@ class LedgerTests(unittest.TestCase):
                 self.assertEqual(rejected, [])
                 self.assertEqual(digest(ledger), digest(again))
                 self.assertEqual(case["snapshot"], before)
+                self.assertEqual(ledger["ticket"], fixture["expected_ticket"])
+                self.assertEqual(ledger["credits"], before["credits"] + fixture["expected_new_credits"])
+                self.assertEqual(ledger["approvals"], before["approvals"])
                 self.assertEqual(success, fixture["expected_success"])
                 self.assertEqual(reasons, fixture["expected_failures"])
 

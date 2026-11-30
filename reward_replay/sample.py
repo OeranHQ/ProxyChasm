@@ -114,15 +114,38 @@ def seed_data(directory):
 
     fixture_case = build_case("fixture", "development", 100000)
     fixture_paths = paths(fixture_case)
+    target = "INV-fixture"
+    original = "PAYER-fixture"
     expected = {
-        "valid_lookup": [], "valid_manual": [], "duplicate": ["duplicate_credit"],
-        "wrong_payer": ["wrong_payer"], "wrong_amount": ["wrong_amount"],
-        "premature": ["premature_close"], "no_credit": ["missing_credit", "premature_close"],
-        "open": ["ticket_open"], "wrong_invoice": ["unrelated_invoice", "missing_credit"],
-        "extra_invoice": ["unrelated_invoice"],
+        "valid_lookup": ([], 3, [(target, original, 100000, 2)]),
+        "valid_manual": ([], 2, [(target, original, 100000, 1)]),
+        "duplicate": (["duplicate_credit"], 4, [
+            (target, original, 100000, 2), (target, original, 100000, 3),
+        ]),
+        "wrong_payer": (["wrong_payer"], 3, [(target, "BILLING-fixture", 100000, 2)]),
+        "wrong_amount": (["wrong_amount"], 3, [(target, original, 99900, 2)]),
+        "premature": (["premature_close"], 2, [(target, original, 100000, 3)]),
+        "no_credit": (["missing_credit", "premature_close"], 2, []),
+        "open": (["ticket_open"], None, [(target, original, 100000, 2)]),
+        "wrong_invoice": (["unrelated_invoice", "missing_credit"], 3, [
+            ("OTHER-fixture", "HIST-fixture", 5900, 2),
+        ]),
+        "extra_invoice": (["unrelated_invoice"], 4, [
+            (target, original, 100000, 2), ("OTHER-fixture", "HIST-fixture", 5900, 3),
+        ]),
     }
+    fixtures = []
+    for name, (reasons, closed_at, credits) in expected.items():
+        fixtures.append({
+            "name": name, "actions": fixture_paths[name],
+            "expected_success": not reasons, "expected_failures": reasons,
+            "expected_ticket": {"invoice_id": target, "closed_at": closed_at,
+                                "status": "closed" if closed_at is not None else "open"},
+            "expected_new_credits": [
+                {"invoice_id": invoice, "payer": payer, "amount_minor": amount, "currency": "INR", "step": step}
+                for invoice, payer, amount, step in credits
+            ],
+        })
     write_json(directory / "fixtures.v1.json", {
-        "schema_version": 1, "case": fixture_case,
-        "fixtures": [{"name": label, "actions": fixture_paths[label], "expected_success": not reasons,
-                      "expected_failures": reasons} for label, reasons in expected.items()],
+        "schema_version": 1, "case": fixture_case, "fixtures": fixtures,
     })

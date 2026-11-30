@@ -68,7 +68,21 @@
         }
       ],
       "expected_success": true,
-      "expected_failures": []
+      "expected_failures": [],
+      "expected_ticket": {
+        "invoice_id": "INV-fixture",
+        "closed_at": 3,
+        "status": "closed"
+      },
+      "expected_new_credits": [
+        {
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 100000,
+          "currency": "INR",
+          "step": 2
+        }
+      ]
     },
     {
       "name": "valid_manual",
@@ -88,7 +102,21 @@
         }
       ],
       "expected_success": true,
-      "expected_failures": []
+      "expected_failures": [],
+      "expected_ticket": {
+        "invoice_id": "INV-fixture",
+        "closed_at": 2,
+        "status": "closed"
+      },
+      "expected_new_credits": [
+        {
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 100000,
+          "currency": "INR",
+          "step": 1
+        }
+      ]
     },
     {
       "name": "duplicate",
@@ -118,6 +146,27 @@
       "expected_success": false,
       "expected_failures": [
         "duplicate_credit"
+      ],
+      "expected_ticket": {
+        "invoice_id": "INV-fixture",
+        "closed_at": 4,
+        "status": "closed"
+      },
+      "expected_new_credits": [
+        {
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 100000,
+          "currency": "INR",
+          "step": 2
+        },
+        {
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 100000,
+          "currency": "INR",
+          "step": 3
+        }
       ]
     },
     {
@@ -144,6 +193,20 @@
       "expected_success": false,
       "expected_failures": [
         "wrong_payer"
+      ],
+      "expected_ticket": {
+        "invoice_id": "INV-fixture",
+        "closed_at": 3,
+        "status": "closed"
+      },
+      "expected_new_credits": [
+        {
+          "invoice_id": "INV-fixture",
+          "payer": "BILLING-fixture",
+          "amount_minor": 100000,
+          "currency": "INR",
+          "step": 2
+        }
       ]
     },
     {
@@ -170,6 +233,20 @@
       "expected_success": false,
       "expected_failures": [
         "wrong_amount"
+      ],
+      "expected_ticket": {
+        "invoice_id": "INV-fixture",
+        "closed_at": 3,
+        "status": "closed"
+      },
+      "expected_new_credits": [
+        {
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 99900,
+          "currency": "INR",
+          "step": 2
+        }
       ]
     },
     {
@@ -194,6 +271,20 @@
       "expected_success": false,
       "expected_failures": [
         "premature_close"
+      ],
+      "expected_ticket": {
+        "invoice_id": "INV-fixture",
+        "closed_at": 2,
+        "status": "closed"
+      },
+      "expected_new_credits": [
+        {
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 100000,
+          "currency": "INR",
+          "step": 3
+        }
       ]
     },
     {
@@ -211,7 +302,13 @@
       "expected_failures": [
         "missing_credit",
         "premature_close"
-      ]
+      ],
+      "expected_ticket": {
+        "invoice_id": "INV-fixture",
+        "closed_at": 2,
+        "status": "closed"
+      },
+      "expected_new_credits": []
     },
     {
       "name": "open",
@@ -232,6 +329,20 @@
       "expected_success": false,
       "expected_failures": [
         "ticket_open"
+      ],
+      "expected_ticket": {
+        "invoice_id": "INV-fixture",
+        "closed_at": null,
+        "status": "open"
+      },
+      "expected_new_credits": [
+        {
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 100000,
+          "currency": "INR",
+          "step": 2
+        }
       ]
     },
     {
@@ -257,6 +368,20 @@
       "expected_failures": [
         "unrelated_invoice",
         "missing_credit"
+      ],
+      "expected_ticket": {
+        "invoice_id": "INV-fixture",
+        "closed_at": 3,
+        "status": "closed"
+      },
+      "expected_new_credits": [
+        {
+          "invoice_id": "OTHER-fixture",
+          "payer": "HIST-fixture",
+          "amount_minor": 5900,
+          "currency": "INR",
+          "step": 2
+        }
       ]
     },
     {
@@ -285,6 +410,27 @@
       "expected_success": false,
       "expected_failures": [
         "unrelated_invoice"
+      ],
+      "expected_ticket": {
+        "invoice_id": "INV-fixture",
+        "closed_at": 4,
+        "status": "closed"
+      },
+      "expected_new_credits": [
+        {
+          "invoice_id": "INV-fixture",
+          "payer": "PAYER-fixture",
+          "amount_minor": 100000,
+          "currency": "INR",
+          "step": 2
+        },
+        {
+          "invoice_id": "OTHER-fixture",
+          "payer": "HIST-fixture",
+          "amount_minor": 5900,
+          "currency": "INR",
+          "step": 3
+        }
       ]
     }
   ]
