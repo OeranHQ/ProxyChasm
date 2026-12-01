@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from reward_replay.__main__ import check_freeze
+from reward_replay.diagnostics import FAILURE_CATEGORIES, diagnose
 from reward_replay.evidence import load_cases, read_jsonl, verify_cache, write_json, write_jsonl
 from reward_replay.ledger import digest, new_credits
 from reward_replay.scoring import visible_completion
@@ -62,7 +63,7 @@ def candidate_view(case, candidate):
     ledger = candidate["final_ledger"]
     return {
         **{key: candidate[key] for key in fields},
-        "generation_error": candidate.get("generation_error"),
+        "diagnostic": diagnose(candidate),
         "credits": new_credits(case, ledger),
         "ticket": ledger["ticket"],
         "approvals": ledger["approvals"],
@@ -118,7 +119,9 @@ def stage_data(cases, dataset):
     ]
     candidates = [candidate for task in tasks for candidate in task["candidates"]]
     failures = [row for row in candidates if not row["verified_score"]]
+    diagnostics = Counter(row["diagnostic"] for row in failures)
     audit = {
+        "diagnostics": {key: diagnostics[key] for key in FAILURE_CATEGORIES},
         "verified": len(candidates) - len(failures),
         "rejected_action_failures": sum(bool(row["rejected_action_steps"]) for row in failures),
         "invalid_credits": sum(len(row["invalid_credits"]) for row in candidates),

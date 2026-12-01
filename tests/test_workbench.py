@@ -31,6 +31,8 @@ class WorkbenchTests(TestCase):
             self.assertEqual(live["source"], "model")
             self.assertEqual(live["audit"]["invalid_credits"], 0)
             self.assertEqual(live["audit"]["rejected_action_failures"], 4)
+            self.assertEqual(live["audit"]["diagnostics"]["action_format"], 4)
+            self.assertEqual(live["audit"]["diagnostics"]["accounting"], 0)
             stable = Path(__file__).resolve().parents[1] / "results" / "live-groq-2026-12-01"
             self.assertEqual((files / "development-cost.csv").read_bytes(),
                              (stable / "development" / "cost.csv").read_bytes())

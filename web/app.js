@@ -22,6 +22,11 @@ const failureLabels = {
   missing_prior_approval: "Missing prior approval", missing_credit: "Missing credit",
   ticket_open: "Ticket still open", premature_close: "Ticket closed before credit",
 };
+const diagnostics = {
+  response_format: "Missing or malformed response", action_format: "Invalid action format",
+  accounting: "Invalid ledger posting", execution: "Action rejected during execution",
+  incomplete_workflow: "Workflow incomplete",
+};
 const origins = { scripted: "Scripted", injected: "Injected fault", model: "Model-generated" };
 const poolSizes = [1, 2, 4, 8];
 const selectors = Object.keys(series).filter((id) => id !== "bound");
@@ -368,7 +373,8 @@ function renderReplay() {
     const approved = candidate.approvals.find((row) => row.invoice_id === expected.invoice_id);
     detail.append(el("p", "caption", approved ? `Finance approval recorded at step ${approved.step}.` : "No finance approval recorded."));
   }
-  if (candidate.failure_reasons.length) detail.append(el("p", "rejected", candidate.failure_reasons.map(failure).join(" · ")));
+  if (candidate.diagnostic) detail.append(el("p", "rejected",
+    `${diagnostics[candidate.diagnostic]}: ${candidate.failure_reasons.map(failure).join(" · ")}`));
   const hash = attach(el("details", "chart-details"), el("summary", "", "Final ledger fingerprint"),
     el("p", "caption", candidate.final_state_hash));
   detail.append(hash);
@@ -397,7 +403,7 @@ function renderMethod() {
   const audit = current.audit;
   $("limits").textContent = current.source === "constructed"
     ? `This constructed sample includes injected faults. Its ${audit.invalid_credits} invalid credit entries illustrate failure modes in the simulator.`
-    : `${audit.verified} of ${current.captured} model plans verified. ${audit.rejected_action_failures} failed plans contained rejected actions, and ${audit.invalid_credits} invalid credits posted. The direct refund tool derives payer and amount from the invoice.`;
+    : `${audit.verified} of ${current.captured} model plans verified. ${audit.diagnostics.action_format} failed the action-format check, and ${audit.invalid_credits} invalid credits posted. The direct refund tool derives payer and amount from the invoice.`;
   const rows = selectors.map((id) => [
     series[id].name, ...current.exact_success[id].map(percent),
   ]);
