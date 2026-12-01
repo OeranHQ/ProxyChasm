@@ -46,14 +46,14 @@ def section(canvas, y, heading, html):
     return para(canvas, y + 9, html) + 33
 
 
-def frame(canvas, number, eyebrow, title):
+def frame(canvas, number, eyebrow, title, footer="OFFLINE SYNTHETIC PILOT    /    VERSION 1.0"):
     text(canvas, MARGIN, 42, "PROXYCHASM   /   REWARD SELECTION", 9, ACCENT, True)
     canvas.setStrokeColor(RULE)
     canvas.line(MARGIN, PAGE_H - 53, PAGE_W - MARGIN, PAGE_H - 53)
     text(canvas, MARGIN, 83, eyebrow, 10, MUTED, True)
     text(canvas, MARGIN - 1, 124, title, 31, bold=True)
     canvas.line(MARGIN, 46, PAGE_W - MARGIN, 46)
-    text(canvas, MARGIN, PAGE_H - 31, "OFFLINE SYNTHETIC PILOT    /    VERSION 1.0", 8, MUTED, True)
+    text(canvas, MARGIN, PAGE_H - 31, footer, 8, MUTED, True)
     text(canvas, PAGE_W - MARGIN - 20, PAGE_H - 31, f"{number:02d} / 04", 8, MUTED)
 
 
