@@ -1,0 +1,43 @@
+name: Verify ProxyChasm
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/browser/package-lock.json
+      - name: Verify replay and recovery
+        run: python -m unittest discover -s tests -v
+      - name: Build verified evidence
+        run: python -m tools.build_workbench
+      - name: Install browser test dependencies
+        working-directory: tests/browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Test browser flows
+        run: |
+          python -m http.server 8754 --bind 127.0.0.1 --directory out/site &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --fail --silent http://127.0.0.1:8754/ > /dev/null
+          node tests/browser/smoke.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proxychasm-workbench
+          path: out/site
+          if-no-files-found: error

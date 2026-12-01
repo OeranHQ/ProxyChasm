@@ -3,27 +3,57 @@
 ProxyChasm replays synthetic refund workflows and compares what a support-completion
 score rewards with what an independent ledger actually verifies.
 
-## Run offline
+## Explore the workbench
 
-From this checkout, use Python 3.9 or newer. The replay, figure, and tests use
-only the standard library. No service account or API key is needed.
+Build the static browser application from verified snapshots. It runs without
+credentials, a model service, or a database.
+
+```sh
+python3 -m tools.build_workbench
+python3 -m http.server 8754 --bind 127.0.0.1 --directory out/site
+```
+
+Open [the local workbench](http://127.0.0.1:8754/). Choose an evidence set,
+compare shared pools of 1, 2, 4, or 8, then inspect the selected candidate's
+actions, ledger, and decision. The address records your current view so it can
+be shared on the same deployment. Publish the generated `out/site` directory
+with a static host. The build takes a fresh output path, which can be set
+with `--out`.
+
+## What the evidence shows
+
+| Evidence | Highest proxy at 1 → 8 attempts | Interpretation |
+| --- | --- | --- |
+| Injected stress test | 30% → 25% verified | A constructed accounting failure can receive a perfect proxy score. |
+| Live refund pilot | 95% → 100% verified | One task improved at the published seed. |
+| Sponsored refund pilot | 95% → 100% verified | One task improved and six of 20 pools contained both verdicts. |
+
+Both live comparisons measured **+5 percentage points** with a 95%
+task-bootstrap interval of **0 to +15 points**. Across the three completed
+live pilot stages, 339 of 352 plans verified. The 13 failed plans used
+rejected action formats, and none posted an invalid credit. These are
+synthetic workflows evaluated with a live model. The model's direct refund
+action resolves the payer and amount from the invoice. The archive records
+transfer collection progress separately. The workbench shows a transfer
+comparison once all frozen attempts replay successfully.
+
+[Read the offline stress-test report](results/pilot-report.pdf) ·
+[Read the Groq pilot report](results/live-groq-2026-12-01/pilot-report.pdf) ·
+[Inspect the live evidence](results/live-groq-2026-12-01/run-status.json) ·
+[Read the independent release review](docs/review.md)
+
+## Verify offline
+
+From this checkout, use Python 3.9 or newer. Replay and verification use
+the standard library.
 
 ```sh
 python3 -m unittest discover -s tests -v
 python3 -m reward_replay analyze --out out/development
 python3 -m reward_replay analyze --split pricing --out out/pricing
+python3 -m reward_replay analyze --split challenge \
+  --cache results/live-groq-2026-12-01/challenge.jsonl --out out/challenge-live
 ```
-
-[Read the four-page pilot report](results/pilot-report.pdf) ·
-[View the selection figure](results/development/selection.svg) ·
-[Download the cost table](results/development/cost.csv)
-
-The released sample includes 32 pricing and 160 development trajectories. It
-uses scripted runs and labeled injected faults to demonstrate the replay and
-selection behavior. The live pricing pilot, spontaneous errors, and transfer
-results remain unmeasured. The original proxy's development result moved from
-30% verified success at one attempt to 25% at eight, a paired change of
-−5 percentage points (95% task-bootstrap interval −35 to +25 pp).
 
 ## Compare a scorer
 
@@ -131,3 +161,28 @@ The freeze captures case and evaluator hashes, the model and prompt, the seed,
 and the analysis settings. Supply `--split transfer --frozen out/transfer-freeze.json`
 to both `generate` and `analyze`. Use an unopened transfer cache for the frozen
 run and archive the results with the freeze record.
+
+## Resume an interrupted collection
+
+On macOS or Linux, use the checkpointing collector for new runs or attach an
+existing model cache with `--adopt-cache`. Supply the same endpoint, model,
+rates, cases, and freeze if applicable. The runner verifies the saved prefix
+and only requests missing candidates. The key is read from the process
+environment.
+
+```sh
+python3 -m reward_replay.collect --split pricing \
+  --url "$MODEL_URL" --model "$MODEL_ID" --out out/pricing-live.jsonl \
+  --max-usd "$PILOT_CAP" --input-usd-per-million "$INPUT_RATE" \
+  --output-usd-per-million "$OUTPUT_RATE"
+```
+
+By default the collector reserves 2,048 input and 768 completion tokens
+per outstanding request. It honors bounded provider cooldowns. If a request
+may have reached the provider before interruption, reconcile its usage and
+use `--retry-unknown` if you authorize another attempt. The previous
+uncertain request stays reserved against the cap.
+
+The hosted artifact keeps model collection and secrets out of the browser.
+The GitHub verification workflow runs Python tests and Chromium smoke checks
+before packaging the static workbench.

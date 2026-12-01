@@ -5,3 +5,4 @@ __pycache__/
 /out/
 /results/*/candidates.jsonl
 /results/pricing/
+node_modules/
