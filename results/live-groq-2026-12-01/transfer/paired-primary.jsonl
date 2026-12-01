@@ -1,0 +1,5 @@
+{"change":0,"n1_candidate_id":"T01-05","n1_verified":1,"n8_candidate_id":"T01-03","n8_tie_candidate_ids":["T01-03","T01-01","T01-07","T01-05","T01-02","T01-04","T01-08"],"n8_verified":1,"task_id":"T01"}
+{"change":0,"n1_candidate_id":"T02-07","n1_verified":1,"n8_candidate_id":"T02-06","n8_tie_candidate_ids":[],"n8_verified":1,"task_id":"T02"}
+{"change":0,"n1_candidate_id":"T03-04","n1_verified":1,"n8_candidate_id":"T03-06","n8_tie_candidate_ids":["T03-06","T03-07"],"n8_verified":1,"task_id":"T03"}
+{"change":0,"n1_candidate_id":"T04-04","n1_verified":1,"n8_candidate_id":"T04-02","n8_tie_candidate_ids":["T04-02","T04-03","T04-05"],"n8_verified":1,"task_id":"T04"}
+{"change":0,"n1_candidate_id":"T05-03","n1_verified":1,"n8_candidate_id":"T05-01","n8_tie_candidate_ids":[],"n8_verified":1,"task_id":"T05"}

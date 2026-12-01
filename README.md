@@ -29,18 +29,25 @@ with `--out`.
 | Injected stress test | 30% → 25% verified | A constructed accounting failure can receive a perfect proxy score. |
 | Live refund pilot | 95% → 100% verified | One task improved at the published seed. |
 | Sponsored refund pilot | 95% → 100% verified | One task improved and six of 20 pools contained both verdicts. |
+| Frozen approval-policy transfer | 100% → 100% verified | All five tasks verified at every pool size and for every selector at the frozen seed. |
 
-Both live comparisons measured **+5 percentage points** with a 95%
+Both development comparisons measured **+5 percentage points** with a 95%
 task-bootstrap interval of **0 to +15 points**. Across the three completed
 live pilot stages, 339 of 352 plans verified. The 13 failed plans used
 rejected action formats, and none posted an invalid credit. These are
 synthetic workflows evaluated with a live model. The model's direct refund
-action resolves the payer and amount from the invoice. The archive records
-transfer collection progress separately. The workbench shows a transfer
-comparison once all frozen attempts replay successfully.
+action resolves the payer and amount from the invoice.
+
+The completed transfer contains 40 attempts across five frozen tasks.
+Thirty-nine attempts verified. The remaining plan used a rejected action
+format and posted no credit. Highest-proxy selection increased the mean proxy
+from 0.85 to 0.97 while verified success stayed at five of five tasks. All
+paired differences were zero, which produced a zero-width task-bootstrap
+interval. This small sample offers limited evidence about new workflows.
 
 [Read the offline stress-test report](results/pilot-report.pdf) ·
-[Read the Groq pilot report](results/live-groq-2026-12-01/pilot-report.pdf) ·
+[Read the Groq pilot and transfer report](results/live-groq-2026-12-01/pilot-report.pdf) ·
+[Inspect the frozen transfer analysis](results/live-groq-2026-12-01/transfer/summary.json) ·
 [Inspect the live evidence](results/live-groq-2026-12-01/run-status.json) ·
 [Read the independent release review](docs/review.md)
 

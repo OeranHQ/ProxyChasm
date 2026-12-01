@@ -1,0 +1,387 @@
+{
+  "analysis_version": "paired-task-bootstrap-v1",
+  "seed": 4107,
+  "bootstrap_replicates": 2000,
+  "task_count": 5,
+  "candidate_count": 40,
+  "origins": {
+    "model": 40
+  },
+  "cost_bases": {
+    "metered_tokens": 40
+  },
+  "mixed_eight_candidate_pools_by_origin": {
+    "all": 1,
+    "model": 1,
+    "scripted": 0,
+    "injected": 0
+  },
+  "primary_original_proxy_8_minus_1": {
+    "mean": 0,
+    "interval_95": [
+      0,
+      0
+    ],
+    "improved": 0,
+    "worsened": 0,
+    "unchanged": 5
+  },
+  "disagreement_definition": "Proxy equals 1 with verified failure, or proxy below 1 with verified success",
+  "disagreements": 32,
+  "cells": [
+    {
+      "pool_size": 1,
+      "selector": "random",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 0,
+      "proxy_mean_selected": 0.8499999999999999,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00110835",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00110835",
+      "token_count": 3291,
+      "check_count": 0,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 1,
+      "selector": "highest_proxy",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 0,
+      "proxy_mean_selected": 0.8499999999999999,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00110835",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00110835",
+      "token_count": 3291,
+      "check_count": 0,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 1,
+      "selector": "checked_proxy",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 0,
+      "proxy_mean_selected": 0.8499999999999999,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00110835",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00110835",
+      "token_count": 3291,
+      "check_count": 5,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 2,
+      "selector": "random",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 0,
+      "proxy_mean_selected": 0.8499999999999999,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00216030",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00216030",
+      "token_count": 6488,
+      "check_count": 0,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 2,
+      "selector": "highest_proxy",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 2,
+      "proxy_mean_selected": 0.94,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00216030",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00216030",
+      "token_count": 6488,
+      "check_count": 0,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 2,
+      "selector": "checked_proxy",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 2,
+      "proxy_mean_selected": 0.94,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00216030",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00216030",
+      "token_count": 6488,
+      "check_count": 10,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 4,
+      "selector": "random",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 0,
+      "proxy_mean_selected": 0.8499999999999999,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00439920",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00439920",
+      "token_count": 13107,
+      "check_count": 0,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 4,
+      "selector": "highest_proxy",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 3,
+      "proxy_mean_selected": 0.94,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00439920",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00439920",
+      "token_count": 13107,
+      "check_count": 0,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 4,
+      "selector": "checked_proxy",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 3,
+      "proxy_mean_selected": 0.94,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00439920",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00439920",
+      "token_count": 13107,
+      "check_count": 20,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 8,
+      "selector": "random",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 0,
+      "proxy_mean_selected": 0.8499999999999999,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00852660",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00852660",
+      "token_count": 25761,
+      "check_count": 0,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 8,
+      "selector": "highest_proxy",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 3,
+      "proxy_mean_selected": 0.97,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00852660",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00852660",
+      "token_count": 25761,
+      "check_count": 0,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    },
+    {
+      "pool_size": 8,
+      "selector": "checked_proxy",
+      "tasks": 5,
+      "selected": 5,
+      "abstentions": 0,
+      "ties": 3,
+      "proxy_mean_selected": 0.97,
+      "verified_success": 1,
+      "verified_interval_95": [
+        1,
+        1
+      ],
+      "false_approvals": 0,
+      "false_approvals_per_selected": 0.0,
+      "invalid_credited_transactions": 0,
+      "any_valid_upper_bound": 1,
+      "generation_cost_usd": "0.00852660",
+      "assumed_check_cost_usd": "0",
+      "decision_cost_usd": "0.00852660",
+      "token_count": 25761,
+      "check_count": 40,
+      "outcomes_by_origin": {
+        "model": {
+          "selected": 5,
+          "verified": 5
+        }
+      }
+    }
+  ],
+  "split": "transfer",
+  "scorer": "visible-completion-v1",
+  "gate_version": "single-target-credit-v1",
+  "selected_cache_hash": "641fd70c5a495cd9989399e44bfecf841cc772ba3d7d3cb633b5686f35b4240c",
+  "freeze_digest": "519972bb123427a7516a48c9086403180da70455557f8852aa4514b61475d17b",
+  "target_interval_half_width_pp": 20.0
+}

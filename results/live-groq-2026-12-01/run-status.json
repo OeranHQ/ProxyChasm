@@ -1,9 +1,9 @@
 {
-  "outcome": "transfer_in_progress",
+  "outcome": "transfer_completed",
   "provider": "Groq",
   "model": "openai/gpt-oss-120b",
   "max_cost_usd": "1",
-  "metered_cost_usd": "0.08306520",
+  "metered_cost_usd": "0.08551440",
   "stages": [
     {
       "split": "pricing",
@@ -53,13 +53,13 @@
     {
       "split": "transfer",
       "task_count": 5,
-      "attempts": 28,
+      "attempts": 40,
       "expected_attempts": 40,
       "mixed_pools": 1,
-      "verified_attempts": 27,
-      "metered_cost_usd": "0.00607740",
-      "input_tokens": 10780,
-      "output_tokens": 7434,
+      "verified_attempts": 39,
+      "metered_cost_usd": "0.00852660",
+      "input_tokens": 15400,
+      "output_tokens": 10361,
       "failure_reasons": {
         "missing_credit": 1,
         "ticket_open": 1

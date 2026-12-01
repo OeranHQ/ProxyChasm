@@ -404,6 +404,11 @@ function renderMethod() {
   $("limits").textContent = current.source === "constructed"
     ? `This constructed sample includes injected faults. Its ${audit.invalid_credits} invalid credit entries illustrate failure modes in the simulator.`
     : `${audit.verified} of ${current.captured} model plans verified. ${audit.diagnostics.action_format} failed the action-format check, and ${audit.invalid_credits} invalid credits posted. The direct refund tool derives payer and amount from the invoice.`;
+  if (current.id === "transfer" && current.summary.primary_original_proxy_8_minus_1.unchanged === current.tasks.length) {
+    $("limits").append(document.createTextNode(
+      " All five paired differences were zero. The resulting zero-width interval has limited value for predicting new workflows."
+    ));
+  }
   const rows = selectors.map((id) => [
     series[id].name, ...current.exact_success[id].map(percent),
   ]);

@@ -64,7 +64,11 @@ def findings(canvas, status, primary):
         f"was available for {pct(n8['any_valid_upper_bound'])} of tasks."
     ))
     if status["outcome"] == "transfer_completed":
-        disposition = "The pilot met the prespecified diversity gate. The transfer comparison used frozen rules."
+        disposition = (
+            "The pilot met the prespecified diversity gate. The five transfer tasks used frozen rules. "
+            "All five paired differences were zero, so the task bootstrap produced a zero-width interval. "
+            "This sample provides limited evidence about performance on new workflows."
+        )
     elif status["outcome"] == "transfer_in_progress":
         transfer = next(stage for stage in status["stages"] if stage["split"] == "transfer")
         disposition = (
