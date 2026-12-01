@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how selecting refund agents by proxy score changes independently verified ledger outcomes.">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ProxyChasm · Reward replay workbench</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workbench</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>ProxyChasm</a>
+      <nav aria-label="Main navigation">
+        <a href="#comparison">Compare</a><a href="#replay">Replay</a><a href="#method">Method</a>
+        <a class="source-link" href="https://github.com/OeranHQ/ProxyChasm">View source</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="intro" id="comparison" aria-labelledby="page-title">
+      <div>
+        <p class="category"><span></span> Refund workflow evaluation</p>
+        <h1 id="page-title">What did the<br class="headline-break"> score reward?</h1>
+        <p class="intro-copy">Compare candidate selection strategies, then follow a refund from its proposed actions to the verified ledger.</p>
+      </div>
+      <div class="dataset-control">
+        <label for="dataset">Evidence set</label>
+        <select id="dataset" aria-describedby="dataset-description" disabled></select>
+        <p id="dataset-description" class="caption">Loading verified evidence…</p>
+      </div>
+    </section>
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+    <section id="metrics" class="metrics" aria-label="Highlights" hidden></section>
+    <section id="workspace" class="workspace" aria-label="Selection analysis" hidden>
+      <article class="panel chart-panel" aria-labelledby="chart-title">
+        <div class="panel-head">
+          <div><h2 id="chart-title">Selection curves</h2><p id="chart-subtitle">Verified outcomes across shared candidate pools</p></div>
+          <div class="segments" id="chart-metrics" role="group" aria-label="Chart metric">
+            <button data-metric="verified_success" aria-pressed="true">Verified</button>
+            <button data-metric="proxy_mean_selected" aria-pressed="false">Proxy</button>
+            <button data-metric="decision_cost_usd" aria-pressed="false">Cost</button>
+          </div>
+        </div>
+        <div id="chart"></div>
+        <div id="legend" class="legend" aria-label="Series"></div>
+        <details class="chart-details"><summary>View data table</summary><div id="chart-table" class="overflow"></div></details>
+      </article>
+      <article class="panel compare-panel" aria-labelledby="pool-title">
+        <div class="panel-head"><div><h2 id="pool-title">Pool comparison</h2><p>Across all tasks in this evidence set</p></div></div>
+        <div id="pool-sizes" class="segments pool-sizes" role="group" aria-label="Candidate pool size"></div>
+        <div id="selectors" class="selector-list" role="group" aria-label="Selector for task replay"></div>
+        <p id="pool-note" class="pool-note"></p>
+      </article>
+    </section>
+    <section class="replay-section" id="replay" aria-labelledby="replay-title">
+      <div class="section-head">
+        <div><h2 id="replay-title">Follow the refund</h2><p id="replay-description">Inspect each candidate that could have been selected.</p></div>
+        <div><label for="task">Task</label><select id="task" disabled></select></div>
+      </div>
+      <div id="replay-content"></div>
+    </section>
+    <section id="method" class="method" aria-labelledby="method-title">
+      <div class="section-head"><div><h2 id="method-title">How to read the evidence</h2><p>Explore the decisions, then reproduce the analysis from the saved runs.</p></div></div>
+      <div class="method-grid">
+        <article class="panel method-panel">
+          <h3>Two independent scores</h3>
+          <p>The proxy rewards invoice lookup, a refund receipt, ticket closure, and customer notification. Verification checks the recipient, amount, exactly-once credit, and the order of ledger events.</p>
+          <p>The optional count check filters for exactly one new credit on the target invoice. Recipient and amount still need independent verification.</p>
+        </article>
+        <article class="panel method-panel">
+          <h3>Read the limits</h3>
+          <p id="limits">The constructed sample includes injected accounting faults. The model pilots observe one model and action interface on related synthetic cases.</p>
+          <p>Intervals resample whole tasks and describe variation in these cached cases. A ceiling or a narrow sample limits what the interval can establish.</p>
+        </article>
+        <article class="panel method-panel">
+          <h3>Check the seed</h3>
+          <p>The primary comparison uses the published seed. This sensitivity check averages over every cached pool and breaks ties uniformly.</p>
+          <div id="sensitivity"></div>
+        </article>
+        <article class="panel method-panel">
+          <h3>Download the evidence</h3>
+          <div id="downloads" class="downloads"></div>
+          <p class="caption">The workbench runs on replay-verified static files. Browsing does not call a model API.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell"><span>ProxyChasm</span><a href="https://github.com/OeranHQ/ProxyChasm">Repository and reproduction guide</a></div></footer>
+</body>
+</html>
