@@ -1,0 +1,7 @@
+{
+  "pilot_split": "challenge",
+  "pilot_tasks": 20,
+  "pilot_paired_sd": 0.22360679774997896,
+  "target_interval_half_width_pp": 20.0,
+  "planned_tasks": 5
+}
