@@ -1,5 +1,14 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
+const axe = require("axe-core");
+
+async function accessibilityIssues(page) {
+  await page.evaluate(axe.source);
+  const result = await page.evaluate(() => window.axe.run({
+    runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+  }));
+  return result.violations.map(({ id, nodes }) => [id, nodes.map((node) => node.target)]);
+}
 
 async function ready(page, evidence) {
   await page.waitForFunction((id) => {
@@ -22,6 +31,7 @@ async function test(base) {
     assert.match(await page.locator("#metrics").innerText(), /30% → 25%/);
     assert.equal(await page.locator(".candidate-button").count(), 8);
     assert.match(await page.locator(".inspector").innerText(), /Duplicate credit/);
+    assert.deepEqual(await accessibilityIssues(page), [], "desktop accessibility");
     if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: process.env.SCREENSHOT_DIR + "/desktop.png" });
 
     await page.getByRole("button", { name: "Cost", exact: true }).click();
@@ -61,12 +71,21 @@ async function test(base) {
       assert.match(await page.locator("#metrics").innerText(), /5 tasks/);
     }
 
+    await page.route("**/data/challenge.json", (route) => route.fulfill({
+      json: { status: "complete", summary: null },
+    }), { times: 1 });
+    await page.locator("#dataset").selectOption("challenge");
+    await page.getByRole("button", { name: "Retry", exact: true }).click();
+    await ready(page, "challenge");
+    assert.match(await page.locator("#metrics").innerText(), /95% → 100%/);
+
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(new URL("?evidence=stress", base).href);
     await ready(page, "stress");
     const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
     assert.equal(fits, true, "mobile page should have no horizontal overflow");
     assert.equal(await page.getByRole("button", { name: "Verified", exact: true }).isVisible(), true);
+    assert.deepEqual(await accessibilityIssues(page), [], "mobile accessibility");
     if (process.env.SCREENSHOT_DIR) {
       await page.screenshot({ path: process.env.SCREENSHOT_DIR + "/mobile.png", fullPage: true });
     }

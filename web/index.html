@@ -48,7 +48,7 @@
         </div>
         <div id="chart"></div>
         <div id="legend" class="legend" aria-label="Series"></div>
-        <details class="chart-details"><summary>View data table</summary><div id="chart-table" class="overflow"></div></details>
+        <details class="chart-details"><summary>View data table</summary><div id="chart-table" class="overflow" tabindex="0" role="region" aria-label="Selection curve values"></div></details>
       </article>
       <article class="panel compare-panel" aria-labelledby="pool-title">
         <div class="panel-head"><div><h2 id="pool-title">Pool comparison</h2><p>Across all tasks in this evidence set</p></div></div>
@@ -79,7 +79,7 @@
         </article>
         <article class="panel method-panel">
           <h3>Check the seed</h3>
-          <p>The primary comparison uses the published seed. This sensitivity check averages over every cached pool and breaks ties uniformly.</p>
+          <p>The primary comparison uses the published seed. This sensitivity check averages over all equally likely subsets of each eight-candidate cache and breaks ties uniformly.</p>
           <div id="sensitivity"></div>
         </article>
         <article class="panel method-panel">

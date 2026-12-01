@@ -170,6 +170,7 @@ async function loadDataset(id, reset) {
     renderMethod();
     updateLink();
   } catch {
+    saved.delete(id);
     if (version === loadVersion) setStatus("This evidence set could not load.", () => loadDataset(id, false));
   }
 }
@@ -256,6 +257,14 @@ function renderChart() {
     ["Selector", "1 attempt", "2 attempts", "4 attempts", "8 attempts"],
     rows.map((row) => [row.name, ...row.values.map((value) => prettyMetric(metric, value))]),
   ));
+}
+
+function scrollableTable(label, headers, rows) {
+  const wrapper = el("div", "overflow");
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role", "region");
+  wrapper.setAttribute("aria-label", label);
+  return attach(wrapper, renderTable(headers, rows));
 }
 
 function renderTable(headers, rows) {
@@ -345,7 +354,11 @@ function renderReplay() {
     `Step ${credit.step}`, credit.payer, money(credit),
     candidate.invalid_credits.find((row) => row.step === credit.step)?.reasons.map(failure).join(", ") ?? "Posted",
   ]);
-  if (journal.length) detail.append(attach(el("div", "overflow credits"), renderTable(["Event", "Recipient", "Amount", "Verdict"], journal)));
+  if (journal.length) {
+    const credits = scrollableTable("New ledger entries", ["Event", "Recipient", "Amount", "Verdict"], journal);
+    credits.classList.add("credits");
+    detail.append(credits);
+  }
   else detail.append(el("p", "caption", "No new credits posted."));
   detail.append(el("p", "caption", candidate.ticket.closed_at ? `Ticket closed at step ${candidate.ticket.closed_at}.` : "Ticket remains open."));
   detail.append(el("p", "caption", candidate.single_credit_check
@@ -388,7 +401,7 @@ function renderMethod() {
   const rows = selectors.map((id) => [
     series[id].name, ...current.exact_success[id].map(percent),
   ]);
-  $("sensitivity").replaceChildren(attach(el("div", "overflow"), renderTable(["Selector", "1", "2", "4", "8"], rows)));
+  $("sensitivity").replaceChildren(scrollableTable("Seed sensitivity results", ["Selector", "1", "2", "4", "8"], rows));
 }
 
 function publicLinks() {

@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from decimal import Decimal
 from itertools import combinations
+import json
 from pathlib import Path
 import shutil
 from statistics import mean
@@ -78,6 +79,11 @@ def stage_data(cases, dataset):
     expected = sum(case["split"] == split for case in cases.values()) * 8
     raw = read_jsonl(path) if path.exists() else []
     relevant = [row for row in raw if row["split"] == split]
+    if frozen and (LIVE / "run-status.json").is_file():
+        status = json.loads((LIVE / "run-status.json").read_text())
+        transfer_stage = next(stage for stage in status["stages"] if stage["split"] == "transfer")
+        if transfer_stage["attempts"] != len(relevant):
+            raise ValueError("transfer archive is being updated; rebuild after publication finishes")
     meta = {
         "id": ident, "label": label, "source": origin, "split": split,
         "captured": len(relevant), "expected": expected,
@@ -125,6 +131,16 @@ def stage_data(cases, dataset):
     }
 
 
+def cost_csv(summary):
+    fields = (
+        "pool_size", "selector", "tasks", "token_count", "generation_cost_usd",
+        "check_count", "assumed_check_cost_usd", "decision_cost_usd",
+    )
+    lines = ["pool_size,selector,tasks,tokens,generation_usd,checks,assumed_check_usd,decision_usd"]
+    lines.extend(",".join(str(cell[field]) for field in fields) for cell in summary["cells"])
+    return "\n".join(lines) + "\n"
+
+
 def build(output):
     if output.exists():
         raise ValueError(f"output already exists: {output}")
@@ -145,8 +161,7 @@ def build(output):
                 source = dataset[-1]
                 records = [row for row in read_jsonl(source) if row["split"] == result["split"]]
                 write_jsonl(data / f"{ident}.jsonl", records)
-                cost_directory = ROOT / "results" / "development" if ident == "stress" else LIVE / ident
-                shutil.copyfile(cost_directory / "cost.csv", data / f"{ident}-cost.csv")
+                (data / f"{ident}-cost.csv").write_text(cost_csv(result["summary"]), encoding="utf-8")
         shutil.copyfile(ROOT / "results" / "pilot-report.pdf", data / "stress-report.pdf")
         live_report = LIVE / "pilot-report.pdf"
         if live_report.exists():
