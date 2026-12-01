@@ -50,7 +50,7 @@ def findings(canvas, status, primary):
         "initial snapshot at four pool sizes."
     ))
     para(canvas, 209, (
-        f"Choosing the highest-scoring candidate raised or held the mean proxy at "
+        f"Choosing the highest-scoring candidate moved the mean proxy from "
         f"<b>{n1['proxy_mean_selected']:.3f} to {n8['proxy_mean_selected']:.3f}</b>. Verified "
         f"success went from <b>{pct(n1['verified_success'])}</b> to <b>{pct(n8['verified_success'])}</b>. "
         f"The paired change was <b>{pp(change['mean'])}</b> "
@@ -65,6 +65,13 @@ def findings(canvas, status, primary):
     ))
     if status["outcome"] == "transfer_completed":
         disposition = "The pilot met the prespecified diversity gate. The transfer comparison used frozen rules."
+    elif status["outcome"] == "transfer_in_progress":
+        transfer = next(stage for stage in status["stages"] if stage["split"] == "transfer")
+        disposition = (
+            f"The sponsored pilot cleared the original gate with six mixed pools. "
+            f"The approval-policy transfer has {transfer['attempts']} of {transfer['expected_attempts']} "
+            "archived attempts. Transfer inference requires the complete frozen cache."
+        )
     elif status["outcome"] == "transfer_sample_requirement_exceeds_catalogue":
         disposition = "The pilot met the diversity gate. The precision target required more transfer cases than the catalogue contains."
     else:
@@ -109,7 +116,7 @@ def protocol(canvas, primary):
     canvas.showPage()
 
 
-def audit(canvas, stages, all_runs, primary):
+def audit(canvas, stages, all_runs, primary, pairs):
     page(canvas, 3, "03   AUDIT", "Where candidates failed")
     counts = Counter(reason for row in all_runs for reason in row["failure_reasons"])
     invalid_responses = sum(row.get("generation_error") is not None for row in all_runs)
@@ -120,7 +127,8 @@ def audit(canvas, stages, all_runs, primary):
         records = [row for row in all_runs if row["split"] == stage["split"]]
         rows.append([
             SPLITS[stage["split"]], f"{stage['verified_attempts']} / {stage['attempts']}",
-            f"{stage['mixed_pools']} / {stage['task_count']}",
+            (f"{stage['mixed_pools']} / {stage['task_count']}" if stage["attempts"] ==
+             stage.get("expected_attempts", stage["attempts"]) else "In progress"),
             str(sum(len(row["invalid_credits"]) for row in records)),
         ])
     y = table(canvas, 150, rows, [168, 118, 103, BODY_W - 389]) + 32
@@ -133,27 +141,38 @@ def audit(canvas, stages, all_runs, primary):
     ))
     failed = [row for row in all_runs if not row["verified_score"]]
     if failed:
+        replacements = {
+            pair["n1_candidate_id"]: pair["n8_candidate_id"]
+            for pair in pairs if pair["change"] == 1
+        }
         example = max(failed, key=lambda row: (bool(row["invalid_credits"]), row["proxy_score"],
-                                                bool(row["rejected_action_steps"])))
+                                                row["candidate_id"] in replacements))
         actions = json.dumps(example["actions"][:5], ensure_ascii=True)
+        replacement = replacements.get(example["candidate_id"])
+        improvement = f" At eight attempts, {escape(replacement)} was selected and verified." if replacement else ""
         y = section(canvas, y, f"Example from {example['candidate_id']}", (
             f"The proxy assigned {example['proxy_score']:.2f}. The replay recorded "
             f"{', '.join(reason.replace('_', ' ') for reason in example['failure_reasons'])}. "
-            f"First actions in the saved plan: {escape(actions[:290])}."
+            f"The saved plan began with {escape(actions[:290])}.{improvement}"
         ))
     else:
         y = section(canvas, y, "Observed ceiling", (
             "Every attempt verified in these families. The cached model traces therefore offer no live "
             "example of a high-scoring refund with a failed accounting outcome."
         ))
-    eight = {row["selector"]: row for row in primary["cells"] if row["pool_size"] == 8}
-    highest = eight["highest_proxy"]
-    checked = eight["checked_proxy"]
-    section(canvas, y, "Eight-attempt decisions", (
-        f"Highest proxy recorded {highest['false_approvals']} failed selections in "
-        f"{highest['selected']} episodes, with {highest['ties']} tied pools. The checked selector "
-        f"recorded {checked['false_approvals']} failed selections in {checked['selected']} episodes "
-        f"and abstained {checked['abstentions']} times."
+    selected = {(row["selector"], row["pool_size"]): row for row in primary["cells"]}
+    first = selected["highest_proxy", 1]
+    first_checked = selected["checked_proxy", 1]
+    last = selected["highest_proxy", 8]
+    last_checked = selected["checked_proxy", 8]
+    section(canvas, y, "What the check changed", (
+        f"At one attempt, highest proxy selected a failed episode in {first['false_approvals']} "
+        f"of {first['tasks']} tasks. With the count check, {first_checked['false_approvals']} "
+        f"tasks had a failed selection and {first_checked['abstentions']} had an abstention. "
+        "At eight attempts, highest proxy and "
+        f"the checked selector verified {pct(last['verified_success'])} and "
+        f"{pct(last_checked['verified_success'])} respectively. The highest-proxy selector tied in "
+        f"{last['ties']} size-eight pools."
     ))
     canvas.showPage()
 
@@ -165,13 +184,17 @@ def costs(canvas, status, all_runs, primary):
         rows.append([SPLITS[stage["split"]], str(stage["attempts"]), f"{stage['input_tokens']:,}",
                      f"{stage['output_tokens']:,}", money(stage["metered_cost_usd"])])
     y = table(canvas, 150, rows, [148, 70, 91, 91, BODY_W - 400]) + 31
+    timeouts = status.get("timed_out_provider_requests", 0)
+    unmetered = f" The provider returned no usage for {timeouts} timed-out requests." if timeouts > 1 else (
+        " The provider returned no usage for one timed-out request." if timeouts else ""
+    )
     y = section(canvas, y, "Spend basis", (
         f"Total metered inference was <b>{money(status['metered_cost_usd'])}</b> on "
         f"{len(all_runs)} completed requests, an average of {money(mean(Decimal(row['cost_usd']) for row in all_runs))} "
         "per attempt. The pilot calculates cost from provider token counts at $0.15 per million input "
         "tokens and $0.60 per million output tokens. Ledger actions and verification run locally. "
-        "The accompanying cost table shows actual pool spend for each selector and size. "
-        '<link href="https://console.groq.com/docs/model/openai/gpt-oss-120b">Groq model pricing.</link>'
+        "The accompanying cost table shows metered pool costs for each selector and size."
+        + unmetered + ' <link href="https://console.groq.com/docs/model/openai/gpt-oss-120b">Groq model pricing.</link>'
     ))
     y = section(canvas, y, "How to interpret the ceiling", (
         "The invoice lookup and direct refund action make this a narrow transaction problem. Estimates describe "
@@ -197,12 +220,14 @@ def main():
     primary_split = "transfer" if status["outcome"] == "transfer_completed" else "development"
     primary = json.loads((args.run / primary_split / "summary.json").read_text())
     all_runs = [row for stage in stages for row in read_jsonl(args.run / (stage["split"] + ".jsonl"))]
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     canvas = Canvas(str(args.out), pagesize=A4, invariant=True)
     canvas.setTitle("ProxyChasm | Live refund selection")
     canvas.setAuthor("ProxyChasm")
     findings(canvas, status, primary)
     protocol(canvas, primary)
-    audit(canvas, stages, all_runs, primary)
+    pairs = read_jsonl(args.run / primary_split / "paired-primary.jsonl")
+    audit(canvas, stages, all_runs, primary, pairs)
     costs(canvas, status, all_runs, primary)
     canvas.save()
 

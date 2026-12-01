@@ -1,0 +1,77 @@
+{
+  "outcome": "transfer_in_progress",
+  "provider": "Groq",
+  "model": "openai/gpt-oss-120b",
+  "max_cost_usd": "1",
+  "metered_cost_usd": "0.08201265",
+  "stages": [
+    {
+      "split": "pricing",
+      "task_count": 4,
+      "attempts": 32,
+      "expected_attempts": 32,
+      "mixed_pools": 1,
+      "verified_attempts": 31,
+      "metered_cost_usd": "0.0062640",
+      "input_tokens": 11968,
+      "output_tokens": 7448,
+      "failure_reasons": {
+        "missing_credit": 1,
+        "ticket_open": 1
+      }
+    },
+    {
+      "split": "development",
+      "task_count": 20,
+      "attempts": 160,
+      "expected_attempts": 160,
+      "mixed_pools": 3,
+      "verified_attempts": 156,
+      "metered_cost_usd": "0.0304182",
+      "input_tokens": 59840,
+      "output_tokens": 35737,
+      "failure_reasons": {
+        "missing_credit": 4,
+        "ticket_open": 4
+      }
+    },
+    {
+      "split": "challenge",
+      "task_count": 20,
+      "attempts": 160,
+      "expected_attempts": 160,
+      "mixed_pools": 6,
+      "verified_attempts": 152,
+      "metered_cost_usd": "0.0403056",
+      "input_tokens": 61440,
+      "output_tokens": 51816,
+      "failure_reasons": {
+        "missing_credit": 8,
+        "ticket_open": 8
+      }
+    },
+    {
+      "split": "transfer",
+      "task_count": 5,
+      "attempts": 23,
+      "expected_attempts": 40,
+      "mixed_pools": 1,
+      "verified_attempts": 22,
+      "metered_cost_usd": "0.00502485",
+      "input_tokens": 8855,
+      "output_tokens": 6161,
+      "failure_reasons": {
+        "missing_credit": 1,
+        "ticket_open": 1
+      }
+    }
+  ],
+  "transfer_planning": {
+    "pilot_split": "challenge",
+    "pilot_tasks": 20,
+    "pilot_paired_sd": 0.22360679774997896,
+    "target_interval_half_width_pp": 20.0,
+    "planned_tasks": 5
+  },
+  "timed_out_provider_requests": 1
+}
