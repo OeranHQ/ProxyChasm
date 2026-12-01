@@ -5,6 +5,8 @@ score rewards with what an independent ledger actually verifies.
 
 ## Explore the workbench
 
+[Open the live workbench](https://oeranhq.github.io/ProxyChasm/).
+
 ![ProxyChasm workbench showing the injected refund stress test, selection curves, and strategy comparison](docs/workbench.png)
 
 Build the static browser application from verified snapshots. It runs without
