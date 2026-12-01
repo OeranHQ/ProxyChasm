@@ -86,7 +86,7 @@ def findings(canvas, status, primary):
 def protocol(canvas, primary):
     page(canvas, 2, "02   METHOD", "How each refund was scored")
     y = section(canvas, 162, "Replay and accounting contract", (
-        "The model independently sampled eight action plans per task. "
+        "Each completed task pool contained eight independently requested action plans. "
         "Replay cloned the case ledger and applied the actions against synthetic records. Success required "
         "one credit for the requested invoice, the precise amount to the original payer, protected "
         "unrelated money, and ticket closure after posting. Transfer also requires prior finance approval."
@@ -135,7 +135,7 @@ def audit(canvas, stages, all_runs, primary, pairs):
     y = section(canvas, y, "Failed conditions", (
         (", ".join(f"{name.replace('_', ' ')} ({count})" for name, count in counts.most_common()) + ". "
          if counts else "Every candidate satisfied the independent ledger contract. ")
-        + f"Across the collected plans, {invalid_responses} responses lacked a usable action array, "
+        + f"Across the collected plans, {invalid_responses} responses lacked a JSON actions array, "
         f"{rejected} failed episodes contained a rejected action, and {invalid_credits} invalid credit "
         "entries were recorded. One episode can fail multiple conditions."
     ))

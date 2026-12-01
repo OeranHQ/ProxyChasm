@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from reward_replay.__main__ import check_freeze, main as replay_cli
+from reward_replay.collect import cache_lock
 from reward_replay.evidence import load_cases, read_jsonl, score_candidate, write_json, write_jsonl
 from reward_replay.model import PROMPT_VERSION
 
@@ -56,6 +57,11 @@ def stage(split, cases, rows):
 
 
 def archive(source, published):
+    with cache_lock(published.with_name(f".{published.name}.lock")):
+        archive_locked(source, published)
+
+
+def archive_locked(source, published):
     freeze = published / "transfer-freeze.json"
     catalogue = load_cases("data/cases.v1.json")
     transfer, record = check_freeze(catalogue, SimpleNamespace(frozen=freeze, command="inspect"))
@@ -96,11 +102,19 @@ def archive(source, published):
         (staging / "transfer.jsonl").replace(cache)
     collected.append(result)
     stage_cost = sum(Decimal(item["metered_cost_usd"]) for item in collected)
+    runtime_status = source.parent / "run-status.json"
+    timeouts = 1
+    if source.resolve() != cache.resolve() and runtime_status.is_file():
+        count = json.loads(runtime_status.read_text()).get("timed_out_provider_requests", 1)
+        if type(count) is int and count >= 1:
+            timeouts = count
+    elif (published / "run-status.json").is_file():
+        timeouts = json.loads((published / "run-status.json").read_text())["timed_out_provider_requests"]
     doc = {
         "outcome": "transfer_completed" if complete else "transfer_in_progress",
         "provider": "Groq", "model": model, "max_cost_usd": "1",
         "metered_cost_usd": str(stage_cost), "stages": collected,
-        "transfer_planning": plan, "timed_out_provider_requests": 1,
+        "transfer_planning": plan, "timed_out_provider_requests": timeouts,
     }
     write_json(published / "run-status.json", doc)
     print(f"Archived transfer {len(rows)}/{len(transfer) * 8}. Total metered USD {stage_cost}.")

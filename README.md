@@ -122,25 +122,24 @@ one ordered action plan per attempt and executes it only in the local replay.
 Set `REPLAY_MODEL_API_KEY` in the environment and fill in your endpoint,
 model, per-million token rates, and budget. Configure the provider's own
 spending limit where a hard billing ceiling is required. The runner's
-reservation relies on the supplied rates and per-request bound.
+reservation relies on the supplied rates and token bounds.
 
 ```sh
-python3 -m reward_replay generate --split pricing \
+python3 -m reward_replay.collect --split pricing \
   --url "$MODEL_URL" --model "$MODEL_ID" --out out/pricing-live.jsonl \
-  --max-requests 32 --max-usd "$PILOT_CAP" --reserve-usd-per-request "$REQUEST_BOUND" \
+  --max-usd "$PILOT_CAP" \
   --input-usd-per-million "$INPUT_RATE" --output-usd-per-million "$OUTPUT_RATE"
 python3 -m reward_replay analyze --split pricing --cache out/pricing-live.jsonl --out out/pricing-live
 ```
 
-The reservation must cover up to 768 completion tokens, input tokens, and any
-fixed request fee supplied with `--request-fee-usd`. Generation creates a new
-cache and retains completed attempts if interrupted. A transport failure can
-have an unknown provider charge. The CLI leaves the partial cache intact and
-makes no automatic retry. Use provider usage to reconcile the run before
-authorizing a fresh one.
+The reservation covers the declared input bound, up to 768 completion
+tokens, and any fixed request fee supplied with `--request-fee-usd`. The
+collector retains completed attempts if interrupted. Provider rate limits
+use bounded cooldowns. A transport failure can have an unknown charge, so
+the collector records the unresolved request before it pauses.
 
 Use the four-task pricing run to set the development cap and repeat with
-`--split development --max-requests 160` and a fresh cache. Inspect the
+`--split development` and a fresh cache. Inspect the
 disagreement log. The pilot progression criteria are ten passing fixtures and
 five or more mixed eight-candidate **model** pools. If outcomes are uniform,
 the prespecified alternative is the `challenge` split, where billed accounts
@@ -161,23 +160,16 @@ python3 -m reward_replay freeze --model "$MODEL_ID" --tasks "$TRANSFER_TASKS" \
 
 The freeze captures case and evaluator hashes, the model and prompt, the seed,
 and the analysis settings. Supply `--split transfer --frozen out/transfer-freeze.json`
-to both `generate` and `analyze`. Use an unopened transfer cache for the frozen
+to both `reward_replay.collect` and `reward_replay analyze`. Use an unopened transfer cache for the frozen
 run and archive the results with the freeze record.
 
 ## Resume an interrupted collection
 
-On macOS or Linux, use the checkpointing collector for new runs or attach an
-existing model cache with `--adopt-cache`. Supply the same endpoint, model,
-rates, cases, and freeze if applicable. The runner verifies the saved prefix
-and only requests missing candidates. The key is read from the process
-environment.
-
-```sh
-python3 -m reward_replay.collect --split pricing \
-  --url "$MODEL_URL" --model "$MODEL_ID" --out out/pricing-live.jsonl \
-  --max-usd "$PILOT_CAP" --input-usd-per-million "$INPUT_RATE" \
-  --output-usd-per-million "$OUTPUT_RATE"
-```
+The checkpointing collector runs on macOS and Linux. Rerun the original
+collection command to resume. To attach a compatible cache created by
+the original `reward_replay generate` command, use `--adopt-cache` with the
+same endpoint, model, rates, cases, and freeze. The collector verifies the
+saved prefix and only requests missing candidates.
 
 By default the collector reserves 2,048 input and 768 completion tokens
 per outstanding request. It honors bounded provider cooldowns. If a request

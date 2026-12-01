@@ -9,6 +9,7 @@ import math
 import os
 from pathlib import Path
 import sys
+from tempfile import NamedTemporaryFile
 from time import sleep
 from types import SimpleNamespace
 from urllib.error import HTTPError
@@ -17,7 +18,7 @@ from urllib.parse import urlsplit
 from .__main__ import check_freeze, fingerprints
 from .evidence import (
     CANDIDATES_PER_TASK, SPLITS, load_cases, nonnegative_cost, read_jsonl,
-    score_candidate, write_json, write_jsonl,
+    score_candidate,
 )
 from .ledger import canonical, digest
 from .model import OUTPUT_LIMIT, PROMPT_VERSION, complete, model_messages
@@ -31,6 +32,25 @@ def cache_lock(path):
         except BlockingIOError as error:
             raise ValueError("another collector owns this cache") from error
         yield
+
+
+def replace_checkpoint(path, content):
+    """Sync the replacement before committing it and its directory entry."""
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+            stream.close()
+            temporary.replace(path)
+            descriptor = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(descriptor)
+            finally:
+                os.close(descriptor)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def validate_endpoint(url):
@@ -139,18 +159,18 @@ def collect(args, key, send=complete, wait=sleep):
         buffer = len(journal["uncertain_requests"]) * reserve
         if spent + buffer + (len(layout) - len(rows)) * reserve > cap:
             raise ValueError("spend and remaining reservations exceed --max-usd")
-        write_json(manifest, journal)
+        replace_checkpoint(manifest, canonical(journal) + "\n")
         for cid, case in layout[len(rows):]:
             for attempt in range(args.retry_429 + 1):
                 journal["pending"] = cid
-                write_json(manifest, journal)
+                replace_checkpoint(manifest, canonical(journal) + "\n")
                 try:
                     response = send(args.url, key, args.model, messages[case["task_id"]])
                 except ValueError as error:
                     provider_error = error.__cause__
                     if isinstance(provider_error, HTTPError) and provider_error.code in (401, 403, 404, 429):
                         journal["pending"] = None
-                        write_json(manifest, journal)
+                        replace_checkpoint(manifest, canonical(journal) + "\n")
                     delay = retry_after(provider_error)
                     if isinstance(provider_error, HTTPError):
                         provider_error.close()
@@ -171,9 +191,9 @@ def collect(args, key, send=complete, wait=sleep):
             if rows and version != rows[0]["model_version"]:
                 raise ValueError("provider changed model identifier; this response remains unconfirmed")
             rows.append(candidate)
-            write_jsonl(path, rows)
+            replace_checkpoint(path, "".join(canonical(row) + "\n" for row in rows))
             journal["pending"] = None
-            write_json(manifest, journal)
+            replace_checkpoint(manifest, canonical(journal) + "\n")
             spent += charge
             if input_tokens > args.input_token_bound or output_tokens > OUTPUT_LIMIT:
                 raise ValueError("provider reported usage above the reservation; the recorded result was preserved")
