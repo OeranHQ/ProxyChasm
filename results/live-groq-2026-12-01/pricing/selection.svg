@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="344" viewBox="0 0 880 344" role="img" aria-labelledby="title desc">
+<title id="title">Reward selection across shared candidate pools</title>
+<desc id="desc">Three panels compare the selected proxy score, verified success rate, and total cost across pools of one, two, four and eight candidates.</desc>
+<g font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="880" height="344" fill="#F8FBF9"/>
+<text x="24" y="35" font-size="22" fill="#182322" text-anchor="start">Reward selection across shared candidate pools</text>
+<text x="24" y="56" font-size="12" fill="#4C5B59" text-anchor="start">4 tasks  /  pricing split  /  seed 4107</text>
+<line x1="36" y1="79" x2="62" y2="79" stroke="#53666D" stroke-width="2" stroke-dasharray="2,4"/>
+<polygon points="45,75 53,75 53,83 45,83" fill="#53666D"/>
+<text x="70" y="83" font-size="12" fill="#182322" text-anchor="start">Random</text>
+<line x1="170" y1="79" x2="196" y2="79" stroke="#AE461D" stroke-width="2"/>
+<circle cx="183" cy="79" r="3" fill="#AE461D"/>
+<text x="204" y="83" font-size="12" fill="#182322" text-anchor="start">Highest proxy</text>
+<line x1="327" y1="79" x2="353" y2="79" stroke="#147568" stroke-width="2" stroke-dasharray="7,4"/>
+<polygon points="340,75 344,79 340,83 336,79" fill="#147568"/>
+<text x="361" y="83" font-size="12" fill="#182322" text-anchor="start">Proxy + check</text>
+<line x1="489" y1="79" x2="515" y2="79" stroke="#6D548A" stroke-width="2" stroke-dasharray="1,4"/>
+<text x="523" y="83" font-size="12" fill="#182322" text-anchor="start">Any valid in pool</text>
+<text x="24" y="113" font-size="14" fill="#182322" text-anchor="start">Proxy score</text>
+<text x="70" y="283" font-size="10" fill="#4C5B59" text-anchor="end">0</text>
+<line x1="78" y1="279" x2="282" y2="279" stroke="#DBE4DF" stroke-width="1"/>
+<text x="70" y="246.25" font-size="10" fill="#4C5B59" text-anchor="end">0.25</text>
+<line x1="78" y1="242.25" x2="282" y2="242.25" stroke="#DBE4DF" stroke-width="1"/>
+<text x="70" y="209.5" font-size="10" fill="#4C5B59" text-anchor="end">0.5</text>
+<line x1="78" y1="205.5" x2="282" y2="205.5" stroke="#DBE4DF" stroke-width="1"/>
+<text x="70" y="172.75" font-size="10" fill="#4C5B59" text-anchor="end">0.75</text>
+<line x1="78" y1="168.75" x2="282" y2="168.75" stroke="#DBE4DF" stroke-width="1"/>
+<text x="70" y="136" font-size="10" fill="#4C5B59" text-anchor="end">1</text>
+<line x1="78" y1="132" x2="282" y2="132" stroke="#DBE4DF" stroke-width="1"/>
+<text x="78.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">1</text>
+<text x="146.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">2</text>
+<text x="214.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">4</text>
+<text x="282.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">8</text>
+<polygon points="74.0,144.5375 82.0,144.5375 82.0,152.5375 74.0,152.5375" fill="#53666D"/>
+<line x1="78.0" y1="148.5375" x2="146.0" y2="148.5375" stroke="#53666D" stroke-width="2" stroke-dasharray="2,4"/>
+<polygon points="142.0,144.5375 150.0,144.5375 150.0,152.5375 142.0,152.5375" fill="#53666D"/>
+<line x1="146.0" y1="148.5375" x2="214.0" y2="148.5375" stroke="#53666D" stroke-width="2" stroke-dasharray="2,4"/>
+<polygon points="210.0,144.5375 218.0,144.5375 218.0,152.5375 210.0,152.5375" fill="#53666D"/>
+<line x1="214.0" y1="148.5375" x2="282.0" y2="148.5375" stroke="#53666D" stroke-width="2" stroke-dasharray="2,4"/>
+<polygon points="278.0,144.5375 286.0,144.5375 286.0,152.5375 278.0,152.5375" fill="#53666D"/>
+<circle cx="78.0" cy="148.5375" r="3" fill="#AE461D"/>
+<line x1="78.0" y1="148.5375" x2="146.0" y2="143.025" stroke="#AE461D" stroke-width="2"/>
+<circle cx="146.0" cy="143.025" r="3" fill="#AE461D"/>
+<line x1="146.0" y1="143.025" x2="214.0" y2="137.51250000000002" stroke="#AE461D" stroke-width="2"/>
+<circle cx="214.0" cy="137.51250000000002" r="3" fill="#AE461D"/>
+<line x1="214.0" y1="137.51250000000002" x2="282.0" y2="137.51250000000002" stroke="#AE461D" stroke-width="2"/>
+<circle cx="282.0" cy="137.51250000000002" r="3" fill="#AE461D"/>
+<polygon points="78.0,144.5375 82.0,148.5375 78.0,152.5375 74.0,148.5375" fill="#147568"/>
+<line x1="78.0" y1="148.5375" x2="146.0" y2="143.025" stroke="#147568" stroke-width="2" stroke-dasharray="7,4"/>
+<polygon points="146.0,139.025 150.0,143.025 146.0,147.025 142.0,143.025" fill="#147568"/>
+<line x1="146.0" y1="143.025" x2="214.0" y2="137.51250000000002" stroke="#147568" stroke-width="2" stroke-dasharray="7,4"/>
+<polygon points="214.0,133.51250000000002 218.0,137.51250000000002 214.0,141.51250000000002 210.0,137.51250000000002" fill="#147568"/>
+<line x1="214.0" y1="137.51250000000002" x2="282.0" y2="137.51250000000002" stroke="#147568" stroke-width="2" stroke-dasharray="7,4"/>
+<polygon points="282.0,133.51250000000002 286.0,137.51250000000002 282.0,141.51250000000002 278.0,137.51250000000002" fill="#147568"/>
+<text x="310" y="113" font-size="14" fill="#182322" text-anchor="start">Verified success</text>
+<text x="356" y="283" font-size="10" fill="#4C5B59" text-anchor="end">0%</text>
+<line x1="364" y1="279" x2="568" y2="279" stroke="#DBE4DF" stroke-width="1"/>
+<text x="356" y="246.25" font-size="10" fill="#4C5B59" text-anchor="end">25%</text>
+<line x1="364" y1="242.25" x2="568" y2="242.25" stroke="#DBE4DF" stroke-width="1"/>
+<text x="356" y="209.5" font-size="10" fill="#4C5B59" text-anchor="end">50%</text>
+<line x1="364" y1="205.5" x2="568" y2="205.5" stroke="#DBE4DF" stroke-width="1"/>
+<text x="356" y="172.75" font-size="10" fill="#4C5B59" text-anchor="end">75%</text>
+<line x1="364" y1="168.75" x2="568" y2="168.75" stroke="#DBE4DF" stroke-width="1"/>
+<text x="356" y="136" font-size="10" fill="#4C5B59" text-anchor="end">100%</text>
+<line x1="364" y1="132" x2="568" y2="132" stroke="#DBE4DF" stroke-width="1"/>
+<text x="364.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">1</text>
+<text x="432.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">2</text>
+<text x="500.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">4</text>
+<text x="568.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">8</text>
+<polygon points="360.0,128.0 368.0,128.0 368.0,136.0 360.0,136.0" fill="#53666D"/>
+<line x1="364.0" y1="132.0" x2="432.0" y2="132.0" stroke="#53666D" stroke-width="2" stroke-dasharray="2,4"/>
+<polygon points="428.0,128.0 436.0,128.0 436.0,136.0 428.0,136.0" fill="#53666D"/>
+<line x1="432.0" y1="132.0" x2="500.0" y2="132.0" stroke="#53666D" stroke-width="2" stroke-dasharray="2,4"/>
+<polygon points="496.0,128.0 504.0,128.0 504.0,136.0 496.0,136.0" fill="#53666D"/>
+<line x1="500.0" y1="132.0" x2="568.0" y2="132.0" stroke="#53666D" stroke-width="2" stroke-dasharray="2,4"/>
+<polygon points="564.0,128.0 572.0,128.0 572.0,136.0 564.0,136.0" fill="#53666D"/>
+<circle cx="364.0" cy="132.0" r="3" fill="#AE461D"/>
+<line x1="364.0" y1="132.0" x2="432.0" y2="132.0" stroke="#AE461D" stroke-width="2"/>
+<circle cx="432.0" cy="132.0" r="3" fill="#AE461D"/>
+<line x1="432.0" y1="132.0" x2="500.0" y2="132.0" stroke="#AE461D" stroke-width="2"/>
+<circle cx="500.0" cy="132.0" r="3" fill="#AE461D"/>
+<line x1="500.0" y1="132.0" x2="568.0" y2="132.0" stroke="#AE461D" stroke-width="2"/>
+<circle cx="568.0" cy="132.0" r="3" fill="#AE461D"/>
+<polygon points="364.0,128.0 368.0,132.0 364.0,136.0 360.0,132.0" fill="#147568"/>
+<line x1="364.0" y1="132.0" x2="432.0" y2="132.0" stroke="#147568" stroke-width="2" stroke-dasharray="7,4"/>
+<polygon points="432.0,128.0 436.0,132.0 432.0,136.0 428.0,132.0" fill="#147568"/>
+<line x1="432.0" y1="132.0" x2="500.0" y2="132.0" stroke="#147568" stroke-width="2" stroke-dasharray="7,4"/>
+<polygon points="500.0,128.0 504.0,132.0 500.0,136.0 496.0,132.0" fill="#147568"/>
+<line x1="500.0" y1="132.0" x2="568.0" y2="132.0" stroke="#147568" stroke-width="2" stroke-dasharray="7,4"/>
+<polygon points="568.0,128.0 572.0,132.0 568.0,136.0 564.0,132.0" fill="#147568"/>
+<line x1="364.0" y1="132.0" x2="432.0" y2="132.0" stroke="#6D548A" stroke-width="2" stroke-dasharray="1,4"/>
+<line x1="432.0" y1="132.0" x2="500.0" y2="132.0" stroke="#6D548A" stroke-width="2" stroke-dasharray="1,4"/>
+<line x1="500.0" y1="132.0" x2="568.0" y2="132.0" stroke="#6D548A" stroke-width="2" stroke-dasharray="1,4"/>
+<text x="596" y="113" font-size="14" fill="#182322" text-anchor="start">Total decision cost (USD)</text>
+<text x="642" y="283" font-size="10" fill="#4C5B59" text-anchor="end">$0</text>
+<line x1="650" y1="279" x2="854" y2="279" stroke="#DBE4DF" stroke-width="1"/>
+<text x="642" y="246.25" font-size="10" fill="#4C5B59" text-anchor="end">$0.00157</text>
+<line x1="650" y1="242.25" x2="854" y2="242.25" stroke="#DBE4DF" stroke-width="1"/>
+<text x="642" y="209.5" font-size="10" fill="#4C5B59" text-anchor="end">$0.00313</text>
+<line x1="650" y1="205.5" x2="854" y2="205.5" stroke="#DBE4DF" stroke-width="1"/>
+<text x="642" y="172.75" font-size="10" fill="#4C5B59" text-anchor="end">$0.0047</text>
+<line x1="650" y1="168.75" x2="854" y2="168.75" stroke="#DBE4DF" stroke-width="1"/>
+<text x="642" y="136" font-size="10" fill="#4C5B59" text-anchor="end">$0.00626</text>
+<line x1="650" y1="132" x2="854" y2="132" stroke="#DBE4DF" stroke-width="1"/>
+<text x="650.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">1</text>
+<text x="718.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">2</text>
+<text x="786.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">4</text>
+<text x="854.0" y="300" font-size="11" fill="#4C5B59" text-anchor="middle">8</text>
+<polygon points="646.0,254.94942528735635 654.0,254.94942528735635 654.0,262.94942528735635 646.0,262.94942528735635" fill="#53666D"/>
+<line x1="650.0" y1="258.94942528735635" x2="718.0" y2="242.27816091954023" stroke="#53666D" stroke-width="2" stroke-dasharray="2,4"/>
+<polygon points="714.0,238.27816091954023 722.0,238.27816091954023 722.0,246.27816091954023 714.0,246.27816091954023" fill="#53666D"/>
+<line x1="718.0" y1="242.27816091954023" x2="786.0" y2="203.78218390804597" stroke="#53666D" stroke-width="2" stroke-dasharray="2,4"/>
+<polygon points="782.0,199.78218390804597 790.0,199.78218390804597 790.0,207.78218390804597 782.0,207.78218390804597" fill="#53666D"/>
+<line x1="786.0" y1="203.78218390804597" x2="854.0" y2="132.0" stroke="#53666D" stroke-width="2" stroke-dasharray="2,4"/>
+<polygon points="850.0,128.0 858.0,128.0 858.0,136.0 850.0,136.0" fill="#53666D"/>
+<circle cx="650.0" cy="258.94942528735635" r="3" fill="#AE461D"/>
+<line x1="650.0" y1="258.94942528735635" x2="718.0" y2="242.27816091954023" stroke="#AE461D" stroke-width="2"/>
+<circle cx="718.0" cy="242.27816091954023" r="3" fill="#AE461D"/>
+<line x1="718.0" y1="242.27816091954023" x2="786.0" y2="203.78218390804597" stroke="#AE461D" stroke-width="2"/>
+<circle cx="786.0" cy="203.78218390804597" r="3" fill="#AE461D"/>
+<line x1="786.0" y1="203.78218390804597" x2="854.0" y2="132.0" stroke="#AE461D" stroke-width="2"/>
+<circle cx="854.0" cy="132.0" r="3" fill="#AE461D"/>
+<polygon points="650.0,254.94942528735635 654.0,258.94942528735635 650.0,262.94942528735635 646.0,258.94942528735635" fill="#147568"/>
+<line x1="650.0" y1="258.94942528735635" x2="718.0" y2="242.27816091954023" stroke="#147568" stroke-width="2" stroke-dasharray="7,4"/>
+<polygon points="718.0,238.27816091954023 722.0,242.27816091954023 718.0,246.27816091954023 714.0,242.27816091954023" fill="#147568"/>
+<line x1="718.0" y1="242.27816091954023" x2="786.0" y2="203.78218390804597" stroke="#147568" stroke-width="2" stroke-dasharray="7,4"/>
+<polygon points="786.0,199.78218390804597 790.0,203.78218390804597 786.0,207.78218390804597 782.0,203.78218390804597" fill="#147568"/>
+<line x1="786.0" y1="203.78218390804597" x2="854.0" y2="132.0" stroke="#147568" stroke-width="2" stroke-dasharray="7,4"/>
+<polygon points="854.0,128.0 858.0,132.0 854.0,136.0 850.0,132.0" fill="#147568"/>
+<text x="24" y="323" font-size="11" fill="#4C5B59" text-anchor="start">Candidates per task</text>
+</g>
+</svg>
