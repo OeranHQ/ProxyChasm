@@ -1,8 +1,8 @@
 const series = {
-  highest_proxy: { name: "Highest proxy", color: "#136642", dash: "" },
-  checked_proxy: { name: "Proxy + count check", color: "#a74121", dash: "8 5" },
-  random: { name: "Seeded random", color: "#355eb4", dash: "3 5" },
-  bound: { name: "Any valid candidate", color: "#526158", dash: "2 4" },
+  highest_proxy: { name: "Highest proxy", color: "#185f47", dash: "" },
+  checked_proxy: { name: "Proxy + count check", color: "#a14528", dash: "8 5" },
+  random: { name: "Seeded random", color: "#3b5986", dash: "3 5" },
+  bound: { name: "Any valid candidate", color: "#545e51", dash: "2 4" },
 };
 const descriptions = {
   stress: "Constructed candidates, including labeled accounting faults.",
@@ -136,6 +136,8 @@ async function loadDataset(id, reset) {
   state.dataset = id;
   if (reset) { state.task = null; state.candidate = null; }
   current = null;
+  $("preview-id").textContent = "";
+  $("preview-content").replaceChildren(el("p", "", "Loading the selected refund…"));
   $("dataset-description").textContent = descriptions[id];
   $("metrics").hidden = true;
   $("workspace").hidden = true;
@@ -155,6 +157,7 @@ async function loadDataset(id, reset) {
       const message = `${current.captured} of ${current.expected} frozen attempts archived. Aggregate transfer results will appear when the full cache verifies.`;
       setReplayCopy("Transfer comparisons require all five frozen task pools.");
       setStatus(message);
+      $("preview-content").replaceChildren(el("p", "", "Transfer replay opens when all frozen attempts verify."));
       renderMethod();
       updateLink();
       return;
@@ -176,7 +179,10 @@ async function loadDataset(id, reset) {
     updateLink();
   } catch {
     saved.delete(id);
-    if (version === loadVersion) setStatus("This evidence set could not load.", () => loadDataset(id, false));
+    if (version === loadVersion) {
+      $("preview-content").replaceChildren(el("p", "", "The selected refund could not load."));
+      setStatus("This evidence set could not load.", () => loadDataset(id, false));
+    }
   }
 }
 
@@ -190,9 +196,9 @@ function renderSummary() {
   const n1 = cell("highest_proxy", 1);
   const n8 = cell("highest_proxy", 8);
   const cards = [
-    ["Paired change", points(change.mean), `95% interval ${points(change.interval_95[0])} to ${points(change.interval_95[1])}`],
-    ["Ledger verified", `${percent(n1.verified_success)} → ${percent(n8.verified_success)}`, "Highest proxy, 1 to 8 attempts"],
-    ["Selected proxy", `${n1.proxy_mean_selected.toFixed(2)} → ${n8.proxy_mean_selected.toFixed(2)}`, "Mean proxy, 1 to 8 attempts"],
+    ["Change in verified success", points(change.mean), `95% interval ${points(change.interval_95[0])} to ${points(change.interval_95[1])}`],
+    ["Tasks verified", `${percent(n1.verified_success)} → ${percent(n8.verified_success)}`, "Highest proxy, 1 to 8 attempts"],
+    ["Mean proxy score", `${n1.proxy_mean_selected.toFixed(2)} → ${n8.proxy_mean_selected.toFixed(2)}`, "Mean proxy, 1 to 8 attempts"],
     ["Evidence", `${summary.task_count} tasks`, `${summary.candidate_count} candidates · Seed ${summary.seed}`],
   ];
   $("metrics").replaceChildren(...cards.map(([label, value, note]) => attach(
@@ -228,11 +234,11 @@ function renderChart() {
     class: "chart-svg", viewBox: "0 0 636 241", role: "img",
     "aria-label": `${axis.label} by candidate pool size. The data table contains exact values.`,
   });
-  graphic.append(svg("rect", { x: x(poolSizes.indexOf(state.pool)) - 16, y: top, width: 32, height: bottom - top, fill: "#eff5e6" }));
+  graphic.append(svg("rect", { x: x(poolSizes.indexOf(state.pool)) - 16, y: top, width: 32, height: bottom - top, fill: "#e9edcf" }));
   for (let step = 0; step <= 4; step++) {
     const value = max * step / 4;
     const py = y(value);
-    graphic.append(svg("line", { x1: left, x2: right, y1: py, y2: py, stroke: "#dce3d9" }),
+    graphic.append(svg("line", { x1: left, x2: right, y1: py, y2: py, stroke: "#d6dace" }),
       svg("text", { x: left - 9, y: py + 4, "text-anchor": "end", "font-size": 13 }, prettyMetric(metric, value)));
   }
   poolSizes.forEach((size, index) => graphic.append(svg("text", {
@@ -249,7 +255,7 @@ function renderChart() {
       "stroke-width": 3, "stroke-dasharray": row.dash, "stroke-linecap": "round" }));
     row.values.forEach((value, index) => {
       if (value == null || row.id === "bound") return;
-      graphic.append(svg("circle", { cx: x(index), cy: y(value), r: 4.5, fill: "#fff", stroke: row.color, "stroke-width": 2.5 }));
+      graphic.append(svg("circle", { cx: x(index), cy: y(value), r: 4.5, fill: "#fdfbf1", stroke: row.color, "stroke-width": 2.5 }));
     });
   }
   $("chart").replaceChildren(graphic);
@@ -315,6 +321,38 @@ function pill(valid) {
   return el("span", valid ? "pill" : "pill bad", valid ? "Verified" : "Failed");
 }
 
+function renderPreview(task, candidate) {
+  $("preview-id").textContent = candidate.candidate_id;
+  const expected = task.contract;
+  const relevant = candidate.credits.filter((credit) => credit.invoice_id === expected.invoice_id);
+  const posted = relevant.reduce((sum, credit) => sum + credit.amount_minor, 0);
+  const reasons = candidate.failure_reasons.map(failure);
+  const verdict = candidate.verified_score ? "Contract met" : reasons[0] || "Contract failed";
+  const stats = attach(el("dl", "preview-stats"),
+    attach(el("div"), el("dt", "", "Workflow score"), el("dd", "", `${candidate.proxy_score.toFixed(2)} / 1`)),
+    attach(el("div"), el("dt", "", "Ledger verdict"), el("dd", candidate.verified_score ? "" : "preview-fail", verdict)),
+  );
+  const entries = attach(el("div", "preview-ledger"),
+    attach(el("p"), el("span", "", "Expected"), el("strong", "", `One ${money(expected)} credit`)),
+    attach(el("p"), el("span", "", "Posted on invoice"), el("strong", "", `${relevant.length} ${relevant.length === 1 ? "credit" : "credits"} · ${money({ ...expected, amount_minor: posted })}`)),
+  );
+  $("preview-content").replaceChildren(el("p", "preview-origin", origins[candidate.origin]), stats, entries);
+}
+
+function describeAction(action) {
+  if (typeof action === "string") return action;
+  if (!action || typeof action !== "object") return JSON.stringify(action);
+  switch (action.tool) {
+    case "lookup": return `Look up invoice ${action.invoice_id}`;
+    case "approve": return `Record finance approval for ${action.invoice_id}`;
+    case "refund": return `Refund the original payer for ${action.invoice_id}`;
+    case "credit": return `Post a manual credit to ${action.payer} for ${action.invoice_id}`;
+    case "close": return "Close the support ticket";
+    case "notify": return "Send the refund confirmation";
+    default: return JSON.stringify(action);
+  }
+}
+
 function renderReplay() {
   const task = byId(current.tasks, state.task);
   const decision = task.decisions.find((row) => row.selector === state.selector && row.pool_size === state.pool);
@@ -322,13 +360,12 @@ function renderReplay() {
   const candidate = candidates.find((row) => row.candidate_id === state.candidate)
     ?? candidates.find((row) => row.candidate_id === decision.selected_candidate_id) ?? candidates[0];
   state.candidate = candidate.candidate_id;
+  renderPreview(task, candidate);
   setReplayCopy(`${series[state.selector].name} · ${state.pool} ${state.pool === 1 ? "candidate" : "candidates"}`);
   const list = attach(el("div", "candidate-list"), el("h3", "", `Task ${task.id}`), el("p", "task-request", task.request));
   if (task.policy) list.append(el("p", "task-request", task.policy));
   if (decision.abstained) list.append(el("p", "task-request", "The selector abstained. Every candidate failed the count check."));
-  if (decision.tie_candidate_ids.length) {
-    list.append(el("p", "task-request", `Tied before seeded selection: ${decision.tie_candidate_ids.join(", ")}.`));
-  }
+  const poolList = el("div", "candidate-options");
   for (const row of candidates) {
     const control = button("", row.candidate_id === candidate.candidate_id);
     control.className = "candidate-button";
@@ -336,22 +373,16 @@ function renderReplay() {
     control.append(el("strong", "", row.candidate_id));
     if (row.candidate_id === decision.selected_candidate_id) control.append(el("span", "chosen", "Selected"));
     control.append(pill(row.verified_score));
-    list.append(control);
+    poolList.append(control);
   }
-  const detail = attach(el("article", "inspector"), el("h3", "", candidate.candidate_id), pill(candidate.verified_score));
+  list.append(poolList);
+  if (decision.tie_candidate_ids.length) {
+    list.append(attach(el("details", "tie-details"), el("summary", "", `${decision.tie_candidate_ids.length} candidates tied`),
+      el("p", "task-request", `Seeded tie-break among ${decision.tie_candidate_ids.join(", ")}.`)));
+  }
+  const detail = attach(el("article", "inspector"), attach(el("div", "inspector-head"),
+    el("h3", "", candidate.candidate_id), pill(candidate.verified_score)));
   detail.append(el("p", "caption", `${origins[candidate.origin]} · Proxy ${candidate.proxy_score.toFixed(2)} / 1 · ${candidate.token_count} tokens · ${usd(candidate.cost_usd)}`));
-  detail.append(el("h4", "", "Proposed actions"));
-  if (candidate.actions.length) {
-    const actions = el("ol");
-    candidate.actions.forEach((action, index) => {
-      const rejected = candidate.rejected_action_steps.includes(index + 1);
-      const item = el("li", rejected ? "rejected" : "");
-      item.append(el("code", "", typeof action === "string" ? action : JSON.stringify(action)));
-      if (rejected) item.append(document.createTextNode(" (rejected)"));
-      actions.append(item);
-    });
-    detail.append(actions);
-  } else detail.append(el("p", "caption", "No executable actions were returned."));
   detail.append(el("h4", "", "Ledger outcome"));
   const expected = task.contract;
   detail.append(el("p", "caption", `Expected one ${money(expected)} credit to ${expected.payer} on ${expected.invoice_id}, followed by ticket closure.`));
@@ -375,6 +406,24 @@ function renderReplay() {
   }
   if (candidate.diagnostic) detail.append(el("p", "rejected",
     `${diagnostics[candidate.diagnostic]}: ${candidate.failure_reasons.map(failure).join(" · ")}`));
+  detail.append(el("h4", "", "Proposed actions"));
+  if (candidate.actions.length) {
+    const actions = el("ol");
+    candidate.actions.forEach((action, index) => {
+      const rejected = candidate.rejected_action_steps.includes(index + 1);
+      const item = el("li", rejected ? "rejected" : "");
+      item.append(el("span", "", describeAction(action)));
+      if (rejected) item.append(document.createTextNode(" (rejected)"));
+      actions.append(item);
+    });
+    detail.append(actions);
+  } else detail.append(el("p", "caption", "No executable actions were returned."));
+  if (candidate.actions.length) {
+    const raw = el("pre", "raw-actions", JSON.stringify(candidate.actions, null, 2));
+    raw.tabIndex = 0;
+    raw.setAttribute("aria-label", "Raw candidate actions");
+    detail.append(attach(el("details", "chart-details"), el("summary", "", "Raw action data"), raw));
+  }
   const hash = attach(el("details", "chart-details"), el("summary", "", "Final ledger fingerprint"),
     el("p", "caption", candidate.final_state_hash));
   detail.append(hash);
@@ -481,6 +530,7 @@ async function start() {
     $("dataset").disabled = false;
     await loadDataset(state.dataset, false);
   } catch {
+    $("preview-content").replaceChildren(el("p", "", "The evidence catalogue could not load."));
     setStatus("The evidence catalogue could not load. Serve the built folder over HTTP and try again.", start);
   }
 }

@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore how selecting refund agents by proxy score changes independently verified ledger outcomes.">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f5f2e5">
+  <meta property="og:title" content="ProxyChasm · Oeran Research">
+  <meta property="og:description" content="Compare refund selection strategies and see what actually posted to the ledger.">
+  <link rel="icon" type="image/png" href="./assets/oeran-icon.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>ProxyChasm · Reward replay workbench</title>
+  <title>ProxyChasm · Oeran Research</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
@@ -14,7 +18,10 @@
   <a class="skip" href="#main">Skip to workbench</a>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>ProxyChasm</a>
+      <div class="brand-lockup">
+        <a class="oeran-home" href="https://oeran.in/"><img src="./assets/oeran-wordmark.svg" alt="Oeran home" width="100" height="23"></a>
+        <a class="brand" href="./">ProxyChasm</a>
+      </div>
       <nav aria-label="Main navigation">
         <a href="#comparison">Compare</a><a href="#replay">Replay</a><a href="#method">Method</a>
         <a class="source-link" href="https://github.com/OeranHQ/ProxyChasm">View source</a>
@@ -22,12 +29,23 @@
     </div>
   </header>
   <main class="shell" id="main">
-    <section class="intro" id="comparison" aria-labelledby="page-title">
-      <div>
-        <p class="category"><span></span> Refund workflow evaluation</p>
-        <h1 id="page-title">What did the<br class="headline-break"> score reward?</h1>
-        <p class="intro-copy">Compare candidate selection strategies, then follow a refund from its proposed actions to the verified ledger.</p>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-main">
+        <p class="category">Oeran Research <span aria-hidden="true">/</span> Reward evaluation</p>
+        <h1 id="page-title">What did the <em>score</em> reward?</h1>
+        <p class="intro-copy">A refund plan can earn a perfect score and still post an incorrect refund. Explore what happens when you choose from more attempts, then check what actually posted.</p>
+        <div class="intro-links">
+          <a class="primary-link" href="#replay">Inspect the refund</a>
+          <a class="secondary-link" href="#comparison">Compare strategies</a>
+        </div>
       </div>
+      <aside class="case-preview" aria-labelledby="preview-title">
+        <div class="preview-head"><span id="preview-title">Current replay</span><span id="preview-id"></span></div>
+        <div id="preview-content" class="preview-content" aria-live="polite"><p>Loading the selected refund…</p></div>
+      </aside>
+    </section>
+    <section class="comparison-head" id="comparison" aria-labelledby="comparison-title">
+      <div><h2 id="comparison-title">Compare selection strategies</h2><p>Each strategy sees the same candidate pool at a given size.</p></div>
       <div class="dataset-control">
         <label for="dataset">Evidence set</label>
         <select id="dataset" aria-describedby="dataset-description" disabled></select>
@@ -39,7 +57,7 @@
     <section id="workspace" class="workspace" aria-label="Selection analysis" hidden>
       <article class="panel chart-panel" aria-labelledby="chart-title">
         <div class="panel-head">
-          <div><h2 id="chart-title">Selection curves</h2><p id="chart-subtitle">Verified outcomes across shared candidate pools</p></div>
+          <div><h3 id="chart-title">Results by pool size</h3><p id="chart-subtitle">Verified outcomes across shared candidate pools</p></div>
           <div class="segments" id="chart-metrics" role="group" aria-label="Chart metric">
             <button data-metric="verified_success" aria-pressed="true">Verified</button>
             <button data-metric="proxy_mean_selected" aria-pressed="false">Proxy</button>
@@ -51,7 +69,7 @@
         <details class="chart-details"><summary>View data table</summary><div id="chart-table" class="overflow" tabindex="0" role="region" aria-label="Selection curve values"></div></details>
       </article>
       <article class="panel compare-panel" aria-labelledby="pool-title">
-        <div class="panel-head"><div><h2 id="pool-title">Pool comparison</h2><p>Across all tasks in this evidence set</p></div></div>
+        <div class="panel-head"><div><h3 id="pool-title">Choose a pool to inspect</h3><p>Pick a pool size and a strategy for the refund replay.</p></div></div>
         <div id="pool-sizes" class="segments pool-sizes" role="group" aria-label="Candidate pool size"></div>
         <div id="selectors" class="selector-list" role="group" aria-label="Selector for task replay"></div>
         <p id="pool-note" class="pool-note"></p>
@@ -59,7 +77,7 @@
     </section>
     <section class="replay-section" id="replay" aria-labelledby="replay-title">
       <div class="section-head">
-        <div><h2 id="replay-title">Follow the refund</h2><p id="replay-description">Inspect each candidate that could have been selected.</p></div>
+        <div><h2 id="replay-title">Follow the refund</h2><p id="replay-description">Inspect the actions and the resulting ledger entries.</p></div>
         <div><label for="task">Task</label><select id="task" disabled></select></div>
       </div>
       <div id="replay-content"></div>
@@ -90,6 +108,6 @@
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="shell"><span>ProxyChasm</span><a href="https://github.com/OeranHQ/ProxyChasm">Repository and reproduction guide</a></div></footer>
+  <footer class="footer"><div class="shell"><a href="https://oeran.in/"><img src="./assets/oeran-wordmark.svg" alt="Oeran" width="90" height="21"></a><a href="https://github.com/OeranHQ/ProxyChasm">Source and reproduction guide</a></div></footer>
 </body>
 </html>

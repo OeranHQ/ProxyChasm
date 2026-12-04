@@ -31,6 +31,11 @@ async function test(base) {
     assert.match(await page.locator("#metrics").innerText(), /30% → 25%/);
     assert.equal(await page.locator(".candidate-button").count(), 8);
     assert.match(await page.locator(".inspector").innerText(), /Duplicate credit/);
+    assert.match(await page.locator(".case-preview").innerText(), /1\.00 \/ 1[\s\S]*Duplicate credit[\s\S]*2 credits/);
+    assert.match(await page.locator(".inspector").innerText(), /Refund the original payer/);
+    await page.getByText("Raw action data", { exact: true }).click();
+    assert.match(await page.locator(".raw-actions").innerText(), /"tool": "refund"/);
+    await page.getByText("Raw action data", { exact: true }).click();
     assert.deepEqual(await accessibilityIssues(page), [], "desktop accessibility");
     if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: process.env.SCREENSHOT_DIR + "/desktop.png" });
 
@@ -40,6 +45,7 @@ async function test(base) {
     await page.getByRole("button", { name: "1 candidate", exact: true }).click();
     assert.equal(await page.locator(".candidate-button").count(), 1);
     assert.match(await page.locator(".inspector").innerText(), /Verified/);
+    assert.match(await page.locator(".case-preview").innerText(), /Contract met/);
     assert.equal(await page.locator("[data-pool='1']").evaluate((node) => node === document.activeElement), true);
 
     await page.locator("#dataset").selectOption("development");
