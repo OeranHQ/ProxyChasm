@@ -33,11 +33,11 @@ async function test(base) {
     assert.match(await page.locator(".inspector").innerText(), /Duplicate credit/);
     assert.match(await page.locator(".case-preview").innerText(), /1\.00 \/ 1[\s\S]*Duplicate credit[\s\S]*2 credits/);
     assert.match(await page.locator(".inspector").innerText(), /Refund the original payer/);
+    if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: process.env.SCREENSHOT_DIR + "/desktop.png" });
     await page.getByText("Raw action data", { exact: true }).click();
     assert.match(await page.locator(".raw-actions").innerText(), /"tool": "refund"/);
     await page.getByText("Raw action data", { exact: true }).click();
     assert.deepEqual(await accessibilityIssues(page), [], "desktop accessibility");
-    if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: process.env.SCREENSHOT_DIR + "/desktop.png" });
 
     await page.getByRole("button", { name: "Cost", exact: true }).click();
     await page.getByText("View data table", { exact: true }).click();
