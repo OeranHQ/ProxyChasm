@@ -19,7 +19,8 @@ python3 -m http.server 8754 --bind 127.0.0.1 --directory out/site
 
 Open [the local workbench](http://127.0.0.1:8754/). Choose an evidence set,
 compare shared pools of 1, 2, 4, or 8, then inspect the selected candidate's
-actions, ledger, and decision. The address records your current view so it can
+actions, ledger, and decision. The Oeran-branded preview shows the current
+refund's score and ledger outcome together. The address records your view so it can
 be shared on the same deployment. Publish the generated `out/site` directory
 with a static host. The build takes a fresh output path, which can be set
 with `--out`.
