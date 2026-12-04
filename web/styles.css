@@ -111,6 +111,7 @@ select { width: 100%; min-height: 44px; padding: .55rem .65rem; border: 1px soli
 .legend span { display: inline-flex; gap: .4rem; align-items: center; }
 .legend i { width: 16px; border-top: 3px solid var(--series); }
 .legend .bound { border-top-style: dashed; }
+.cost-note { margin-top: .8rem; padding: .55rem .7rem; border-left: 3px solid #81998a; background: #edf0e4; }
 .chart-details, .tie-details { border-top: 1px solid var(--rule); margin-top: .85rem; padding-top: .55rem; font-size: .87rem; }
 summary { font-weight: 650; min-height: 32px; }
 .overflow { overflow: auto; }

@@ -30,10 +30,11 @@ const diagnostics = {
 const origins = { scripted: "Scripted", injected: "Injected fault", model: "Model-generated" };
 const poolSizes = [1, 2, 4, 8];
 const selectors = Object.keys(series).filter((id) => id !== "bound");
+const defaultEvidence = "development";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const state = {
-  dataset: params.get("evidence") || "stress",
+  dataset: params.get("evidence") || defaultEvidence,
   pool: poolSizes.includes(Number(params.get("pool"))) ? Number(params.get("pool")) : 8,
   selector: selectors.includes(params.get("selector")) ? params.get("selector") : "highest_proxy",
   task: params.get("task"),
@@ -139,6 +140,7 @@ async function loadDataset(id, reset) {
   $("preview-id").textContent = "";
   $("preview-content").replaceChildren(el("p", "", "Loading the selected refund…"));
   $("dataset-description").textContent = descriptions[id];
+  $("stress-cost-note").hidden = id !== "stress";
   $("metrics").hidden = true;
   $("workspace").hidden = true;
   $("task").disabled = true;
@@ -525,7 +527,9 @@ async function start() {
     const index = await fetchData("index");
     catalogue = index.datasets;
     reportAvailable = index.live_report;
-    if (!byId(catalogue, state.dataset)) state.dataset = catalogue[0].id;
+    if (!byId(catalogue, state.dataset)) {
+      state.dataset = (byId(catalogue, defaultEvidence) ?? catalogue[0]).id;
+    }
     selectOptions($("dataset"), catalogue.map((item) => [item.id, item.label]), state.dataset);
     $("dataset").disabled = false;
     await loadDataset(state.dataset, false);

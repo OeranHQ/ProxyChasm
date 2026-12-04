@@ -7,7 +7,7 @@ score rewards with what an independent ledger actually verifies.
 
 [Open the live workbench](https://oeranhq.github.io/ProxyChasm/).
 
-![ProxyChasm workbench showing the injected refund stress test, selection curves, and strategy comparison](docs/workbench.png)
+![ProxyChasm workbench showing the live refund pilot and its ledger outcome](docs/workbench.png)
 
 Build the static browser application from verified snapshots. It runs without
 credentials, a model service, or a database.
@@ -17,7 +17,8 @@ python3 -m tools.build_workbench
 python3 -m http.server 8754 --bind 127.0.0.1 --directory out/site
 ```
 
-Open [the local workbench](http://127.0.0.1:8754/). Choose an evidence set,
+Open [the local workbench](http://127.0.0.1:8754/). The live refund pilot opens
+first. Choose an evidence set,
 compare shared pools of 1, 2, 4, or 8, then inspect the selected candidate's
 actions, ledger, and decision. The Oeran-branded preview shows the current
 refund's score and ledger outcome together. The address records your view so it can

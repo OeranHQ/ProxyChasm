@@ -27,13 +27,21 @@ async function test(base) {
       if (message.type() === "error") errors.push(message.text());
     });
     await page.goto(base);
+    await ready(page, "development");
+    assert.equal(await page.locator("#dataset").inputValue(), "development");
+    assert.match(await page.locator("#metrics").innerText(), /95% → 100%/);
+    assert.equal(await page.locator("#stress-cost-note").isVisible(), false);
+    if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: process.env.SCREENSHOT_DIR + "/desktop.png" });
+
+    await page.locator("#dataset").selectOption("stress");
     await ready(page, "stress");
     assert.match(await page.locator("#metrics").innerText(), /30% → 25%/);
     assert.equal(await page.locator(".candidate-button").count(), 8);
     assert.match(await page.locator(".inspector").innerText(), /Duplicate credit/);
     assert.match(await page.locator(".case-preview").innerText(), /1\.00 \/ 1[\s\S]*Duplicate credit[\s\S]*2 credits/);
     assert.match(await page.locator(".inspector").innerText(), /Refund the original payer/);
-    if (process.env.SCREENSHOT_DIR) await page.screenshot({ path: process.env.SCREENSHOT_DIR + "/desktop.png" });
+    assert.equal(await page.locator("#stress-cost-note").isVisible(), true);
+    assert.match(await page.locator("#stress-cost-note").innerText(), /scripted attempts/);
     await page.getByText("Raw action data", { exact: true }).click();
     assert.match(await page.locator(".raw-actions").innerText(), /"tool": "refund"/);
     await page.getByText("Raw action data", { exact: true }).click();
@@ -50,6 +58,7 @@ async function test(base) {
 
     await page.locator("#dataset").selectOption("development");
     await ready(page, "development");
+    assert.equal(await page.locator("#stress-cost-note").isVisible(), false);
     assert.match(await page.locator("#metrics").innerText(), /95% → 100%/);
     await page.locator("#task").selectOption("D12");
     assert.match(await page.locator(".inspector").innerText(), /\(rejected\)/);
